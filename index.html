@@ -117,10 +117,10 @@
                 <span class="text-xs font-bold text-gray-500" id="progress-text">第 1 / 16 题</span>
             </div>
             <div class="progress-bar mb-8">
-                <div id="progress-inner" class="progress-inner" style="width: 6.25%"></div>
+                <div id="progress-inner" class="progress-inner" style="width: 0%"></div>
             </div>
             
-            <h3 id="question-text" class="text-xl font-bold mb-8 leading-snug">题目加载中...</h3>
+            <h3 id="question-text" class="text-xl font-bold mb-8 leading-snug"></h3>
             
             <div id="options-container"></div>
         </div>
@@ -130,10 +130,10 @@
             <div id="result-header" class="text-center p-8 rounded-3xl mb-6 text-white shadow-xl">
                 <div id="res-image-container" class="flex justify-center"></div>
                 <div class="flex justify-center items-center gap-2 mb-1">
-                    <span id="res-code" class="text-sm font-mono opacity-80 bg-black/20 px-2 py-0.5 rounded">CODE</span>
-                    <span id="res-name" class="text-2xl font-bold">人格名称</span>
+                    <span id="res-code" class="text-sm font-mono opacity-80 bg-black/20 px-2 py-0.5 rounded"></span>
+                    <span id="res-name" class="text-2xl font-bold"></span>
                 </div>
-                <p id="res-tagline" class="text-sm opacity-90 mt-2 italic">一句话标签</p>
+                <p id="res-tagline" class="text-sm opacity-90 mt-2 italic"></p>
             </div>
 
             <div class="card p-6 mb-6">
@@ -144,7 +144,7 @@
                 <div id="res-description" class="text-gray-700 leading-relaxed text-sm space-y-4"></div>
                 <div class="mt-6 p-4 bg-gray-50 rounded-xl border border-gray-100 italic text-sm text-gray-500 flex items-start gap-2">
                     <span class="shrink-0 text-base">💡</span>
-                    <span id="res-advice">一句忠告...</span>
+                    <span id="res-advice"></span>
                 </div>
             </div>
 
@@ -293,7 +293,7 @@
         ];
 
         const typesData = {
-            "404": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=404", name: "灵性绝缘体", tagline: "你跟灵性之间隔了一堵防火墙", rarity: "高频", color: "#6B7280", desc: "别人谈能量你谈热量，别人说频率你说WiFi信号。你不是不信——你只是觉得这些事跟你没有任何关系。你活得非常具体：饿了吃饭，困了睡觉，迷茫了刷视频。灵性世界对你来说像另一个平行宇宙，你尊重但完全没有访问的兴趣。", advice: "不相信也是一种态度，但偶尔抬头看看天空，不需要理由。" },
+            "404": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=404", name: "灵性绝缘体", tagline: "你跟灵性之间隔了一堵防火墙", rarity: "高频", color: "#6B7280", desc: "别人谈能量你谈热量，别人说频率你说WiFi信号。你活得非常具体：饿了吃饭，困了睡觉，迷茫了刷视频。灵性世界对你来说像另一个平行宇宙，你尊重但完全没有访问的兴趣。", advice: "不相信也是一种态度，但偶尔抬头看看天空，不需要理由。" },
             "NULL": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=NULL", name: "佛系挂机", tagline: "你在灵性世界处于永久待机状态", rarity: "高频", color: "#9CA3AF", desc: "你的存在状态是\"在线但离开\"。对灵性不反感也不热衷，别人说什么你\"嗯嗯嗯\"地听着，但脑子已经飘去想晚饭吃什么了。你不是不信，也不是信，你只是……真的懒得想。别人修行你散步，别人觉醒你发呆，活得松弛自在，佛系到佛祖都得给你点赞。", advice: "放空是一种天赋，但偶尔主动好奇一下，你可能会发现意外的惊喜。" },
             "CPU": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=CPU", name: "灵性处理器", tagline: "你用理性解构一切玄学", rarity: "高频", color: "#3B82F6", desc: "你的大脑是一台超频运转的处理器，任何灵性概念进入你的系统都会被自动拆解、分析、交叉验证。你看冥想的论文比做冥想的时间多，你对脉轮的理论知识超过大多数灵性导师——但你的身体可能一次都没感受过。你相信可以被解释的一切，也随时准备推翻自己的结论。", advice: "试试关掉大脑十分钟，有些东西不用理解，只需要体验。" },
             "DISS": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=DISS", name: "灵性评论员", tagline: "你站在灵性圈外围，冷眼旁观并评分", rarity: "高频", color: "#EF4444", desc: "你是灵性圈的豆瓣评分员，冷静、精准、毒舌。你可能没亲自体验过多少灵性项目，但你对每个流派的优缺点都如数家珍。你的怀疑精神令人敬佩，但你的嘴有时候也令人害怕。\"这不就是安慰剂效应吗\"是你的口头禅，\"有对照组吗\"是你的第二口头禅。", advice: "评论是安全的，参与是勇敢的。试试放下评分卡，跳进去体验一次。" },
@@ -303,4 +303,121 @@
             "MAMA": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=MAMA", name: "灵性老妈", tagline: "你把全世界都当成了需要投喂的孩子", rarity: "中高频", color: "#F59E0B", desc: "朋友一有情绪波动你第一个冲上去，陌生人在群里诉苦你也忍不住私聊关心，聚会上你永远是负责照顾所有人感受的那个人。你天生共情力爆表，能量的80%都花在别人身上。你是灵性世界里的全职妈妈——24小时在线，随叫随到。", advice: "你不需要拯救每一个人。先把自己的氧气面罩戴好。" },
             "NPC": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=NPC", name: "灵性NPC", tagline: "你在灵性世界里开启了自动巡航模式", rarity: "中高频", color: "#6B7280", desc: "你在灵性世界里开启了自动巡航模式。老师推荐什么你就学什么，朋友分享什么你就跟着体验什么。你不抗拒也不主导，像一个温和的跟随者。你的灵性之路是一条被安排好的路线，你走得很稳，但从没拐过弯。", advice: "关掉自动导航，走一条没人推荐过的路，看看会遇见什么。" },
             "ATM": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=ATM", name: "灵性氪金玩家", tagline: "你的灵性成长史就是一部消费流水账", rarity: "中频", color: "#D4A847", desc: "水晶、精油、颂钵、塔罗牌、线上课、线下工作坊——你的购物车比你的灵魂还丰盛。你真诚地相信好的工具可以加速成长，而你也确实通过这些消费获得了不少好体验。只是……你有时候也分不清，到底是在为成长买单，还是在用消费填补空缺。", advice: "最贵的灵性工具是免费的——安静地跟自己待一会儿。" },
-            "BYE": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=BYE", name
+            "BYE": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=BYE", name: "灵性毕业生", tagline: "你从灵性圈全身而退，带走了你需要的一切", rarity: "中频", color: "#4B5563", desc: "你曾经深度参与过，冥想、课程、工作坊一个不落，但在某个时刻你意识到：够了，该走了。你不否定灵性的价值，但你已经不需要那些标签和仪式。你把学到的东西融入了日常，像吃饭喝水一样自然。你是灵性圈里最洒脱的那批人。", advice: "毕业不是终点，偶尔回来旁听一节课，你可能会有不同的收获。" },
+            "VIP": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=VIP", name: "灵性老玩家", tagline: "江湖人称\"灵性活化石\"", rarity: "中频", color: "#2D5A3D", desc: "你见过灵性圈的潮起潮落，经历过各种流派的兴衰更替。你的书架上有早已绝版的灵性经典，你的经历可以写一本修行回忆录。你已经过了追逐新鲜感的阶段，现在更倾向于选择真正适合自己的方式，偶尔还会以过来人的姿态指点一二。", advice: "资历不等于智慧。保持初心，像第一天一样好奇。" },
+            "PUA": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=PUA", name: "灵性PUA", tagline: "你手持灵性话术，嘴比塔罗还准", rarity: "低频稀有", color: "#991B1B", desc: "你擅长用灵性语言影响他人——\"这是你的课题\"\"你需要放下执念\"\"你的频率不够高\"——这些话从你嘴里说出来特别有说服力。你可能真的懂很多，也可能只是很会说。你最大的盲点是：你以为自己在帮别人，但有时候只是在证明自己。", advice: "影响力是中性的。在用灵性话术之前，先问问自己：这真的是为了对方好吗？" },
+            "UFO": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=UFO", name: "灵性外星人", tagline: "地球装不下你的灵魂频率", rarity: "低频稀有", color: "#4F46E5", desc: "你的思维方式跳出了常规框架，别人觉得玄的东西你觉得理所当然，别人觉得正常的东西你反而觉得不可思议。你可能从小就有\"我不属于这里\"的感觉，和大多数人聊天总觉得隔了一层什么。你不是在追赶灵性潮流——你是自带频率的那个人。", advice: "外星人也需要学会在地球生活。接地气不会降低你的频率。" },
+            "MOVE": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=MOVE", name: "灵性行动派", tagline: "你是身心灵圈的执行力天花板", rarity: "低频稀有", color: "#10B981", desc: "你不囤书——看完就去做；你不犹豫——觉得对就行动；你不空谈——结果说明一切。在别人还在讨论\"冥想到底有没有用\"的时候，你已经连续做了100天并开始教别人了。你是灵性世界里的实干家，知行合一的活体样本。", advice: "慢下来也是一种力量。不是所有成长都需要被看到和衡量。" },
+            "POSE": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=POSE", name: "灵性体验家", tagline: "打卡是你的核心修行方式", rarity: "最稀有", color: "#F472B6", desc: "颂钵音疗✓ 森林冥想✓ 印度瑜伽游学✓ 秘鲁萨满仪式✓ 你的修行地图比旅行地图还丰富。你追求\"体验过\"本身带来的充实感，每一次新体验都让你觉得自己离觉醒更近了一步。你是灵性世界里的探险家，永远在寻找下一个新大陆。", advice: "深度和广度同样重要。选一个体验，停下来，待久一点。" }
+        };
+
+        const rarityOrder = [ "POSE", "MOVE", "UFO", "PUA", "VIP", "ATM", "BYE", "MAMA", "NPC", "NULL", "EMO", "BOOK", "404", "CPU", "DISS", "WIFI" ];
+
+        const dimensionConfig = {
+            "C1": { name: "玄学接受度", types: ["UFO", "EMO", "NPC"] },
+            "C2": { name: "理性防线", types: ["CPU", "DISS", "BYE"] },
+            "E1": { name: "情绪卷入度", types: ["EMO", "MAMA", "NPC"] },
+            "E2": { name: "松弛指数", types: ["NULL", "BYE", "404"] },
+            "A1": { name: "知行合一", types: ["MOVE", "VIP", "POSE"] },
+            "A2": { name: "灵性消费力", types: ["ATM", "POSE", "VIP"] },
+            "S1": { name: "传播欲望", types: ["WIFI", "PUA", "VIP"] },
+            "S2": { name: "助人浓度", types: ["MAMA", "PUA", "NPC"] },
+            "I1": { name: "独立判断", types: ["DISS", "CPU", "BYE"] },
+            "I2": { name: "灵性资历", types: ["VIP", "BYE", "PUA"] }
+        };
+
+        let currentIdx = 0;
+        let typeScores = { "404": 0, "NULL": 0, "CPU": 0, "DISS": 0, "ATM": 0, "WIFI": 0, "MAMA": 0, "EMO": 0, "UFO": 0, "VIP": 0, "NPC": 0, "BOOK": 0, "BYE": 0, "PUA": 0, "POSE": 0, "MOVE": 0 };
+
+        function startTest() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentIdx >= questions.length) return;
+            const qData = questions[currentIdx];
+            document.getElementById('progress-text').innerText = `第 ${currentIdx + 1} / 16 题`;
+            document.getElementById('progress-inner').style.width = `${((currentIdx + 1) / 16) * 100}%`;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            qData.options.forEach((opt, i) => {
+                const char = String.fromCharCode(65 + i);
+                const div = document.createElement('div');
+                div.className = 'option-card text-sm';
+                div.innerHTML = `<span class="font-bold mr-2">${char}</span> ${opt.text}`;
+                div.onclick = () => selectOption(opt.scores);
+                container.appendChild(div);
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function selectOption(scores) {
+            scores.forEach(s => { if(typeScores[s] !== undefined) typeScores[s]++; });
+            
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+            
+            const maxVal = Math.max(...Object.values(typeScores));
+            const tied = Object.keys(typeScores).filter(k => typeScores[k] === maxVal);
+            const finalType = tied.length === 1 ? tied[0] : rarityOrder.find(t => tied.includes(t));
+            const data = typesData[finalType];
+
+            document.getElementById('result-header').style.backgroundColor = data.color;
+            const imgContainer = document.getElementById('res-image-container');
+            imgContainer.innerHTML = `<img src="${data.imageUrl}" alt="${data.name}" class="result-img shadow-lg" onerror="this.src='https://via.placeholder.com/100?text=Error'">`;
+            
+            document.getElementById('res-code').innerText = finalType;
+            document.getElementById('res-name').innerText = data.name;
+            document.getElementById('res-tagline').innerText = data.tagline;
+
+            let intro = "";
+            switch(data.rarity) {
+                case "高频": intro = "恭喜你，你并不孤单。"; break;
+                case "中高频": intro = "恭喜你，你有点特别。"; break;
+                case "中频": intro = "恭喜你，你很特别。"; break;
+                case "低频稀有": intro = `恭喜你，你测出了全中国最稀有的${data.name}人格。`; break;
+                case "最稀有": intro = "恭喜你，全国跟你一样的仅有0.0000000000001%。"; break;
+                default: intro = "恭喜你，你并不孤单。";
+            }
+
+            document.getElementById('res-description').innerHTML = `<p>${intro}${data.desc}</p>`;
+            document.getElementById('res-advice').innerText = data.advice;
+
+            const dimContainer = document.getElementById('dimensions-container');
+            dimContainer.innerHTML = '';
+            
+            Object.entries(dimensionConfig).forEach(([key, config]) => {
+                const raw = config.types.reduce((sum, t) => sum + typeScores[t], 0);
+                const score = Math.min(raw, 7);
+                let grade = "L";
+                if(score >= 3 && score <= 4) grade = "M";
+                if(score >= 5) grade = "H";
+
+                const card = document.createElement('div');
+                card.className = 'dimension-card text-sm';
+                card.innerHTML = `
+                    <span class="font-bold text-gray-700">${key} ${config.name}</span>
+                    <span class="grade-${grade}">${grade} / ${score}分</span>
+                `;
+                dimContainer.appendChild(card);
+            });
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
