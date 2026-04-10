@@ -108,7 +108,7 @@
                 <p>来测你的灵性人格。</p>
             </div>
             <p class="text-xs text-gray-500 mb-6">16 道题 · 16 种灵性人格 · 约 3 分钟</p>
-            <button onclick="startTest()" class="btn-theme w-full py-4 rounded-full text-lg font-bold shadow-lg">开始测试</button>
+            <button id="startBtn" class="btn-theme w-full py-4 rounded-full text-lg font-bold shadow-lg">开始测试</button>
         </div>
 
         <!-- 答题页 -->
@@ -161,6 +161,8 @@
     </div>
 
     <script>
+        // 修复按钮点击（必须加！）
+window.onload = function(){document.getElementById("startBtn").onclick = startTest;};
         const questions = [
             { q: "你刷到一篇「21天冥想改变人生」的文章，第一反应？", options: [
                 { text: "改变人生？先改变我的闹钟吧，我起不来", scores: ["404", "NULL"] },
