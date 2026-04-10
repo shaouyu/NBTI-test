@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBTI · 灵性人格测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #F0EDE6;
+            color: #333333;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-theme {
+            background-color: #2D5A3D;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .btn-theme:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E8E4DD;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .option-card {
+            background: #FFFFFF;
+            border: 1px solid #E8E4DD;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:active {
+            background-color: #F9F8F6;
+            border-color: #2D5A3D;
+        }
+
+        .dimension-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border: 1px solid #E8E4DD;
+        }
+
+        .grade-L { color: #999999; }
+        .grade-M { color: #D4A847; font-weight: bold; }
+        .grade-H { color: #2D5A3D; font-weight: bold; }
+
+        .progress-bar {
+            height: 4px;
+            background-color: #E8E4DD;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            height: 100%;
+            background-color: #2D5A3D;
+            transition: width 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin: 0 auto 1rem;
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen">
+
+    <div id="app" class="p-6">
+        <!-- 首页 -->
+        <div id="home-page" class="text-center py-12 fade-in">
+            <h1 class="text-5xl font-bold mb-4 tracking-tighter">NBTI</h1>
+            <h2 class="text-xl font-bold mb-8">NBTI 测你有多 NB</h2>
+            <div class="space-y-4 mb-12 text-gray-700 leading-relaxed">
+                <p>SBTI 太潮，MBTI 太老，<br>NBTI 刚刚好。</p>
+                <p>来测你的灵性人格。</p>
+            </div>
+            <p class="text-xs text-gray-500 mb-6">16 道题 · 16 种灵性人格 · 约 3 分钟</p>
+            <button onclick="startTest()" class="btn-theme w-full py-4 rounded-full text-lg font-bold shadow-lg">开始测试</button>
+        </div>
+
+        <!-- 答题页 -->
+        <div id="quiz-page" class="hidden fade-in">
+            <div class="flex justify-between items-end mb-2">
+                <span class="text-xs font-bold text-gray-500" id="progress-text">第 1 / 16 题</span>
+            </div>
+            <div class="progress-bar mb-8">
+                <div id="progress-inner" class="progress-inner" style="width: 6.25%"></div>
+            </div>
+            
+            <h3 id="question-text" class="text-xl font-bold mb-8 leading-snug">题目加载中...</h3>
+            
+            <div id="options-container"></div>
+        </div>
+
+        <!-- 结果页 -->
+        <div id="result-page" class="hidden fade-in pb-12">
+            <div id="result-header" class="text-center p-8 rounded-3xl mb-6 text-white shadow-xl">
+                <div id="res-image-container" class="flex justify-center"></div>
+                <div class="flex justify-center items-center gap-2 mb-1">
+                    <span id="res-code" class="text-sm font-mono opacity-80 bg-black/20 px-2 py-0.5 rounded">CODE</span>
+                    <span id="res-name" class="text-2xl font-bold">人格名称</span>
+                </div>
+                <p id="res-tagline" class="text-sm opacity-90 mt-2 italic">一句话标签</p>
+            </div>
+
+            <div class="card p-6 mb-6">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <span class="w-1 h-6 bg-[#2D5A3D] rounded-full"></span>
+                    该人格的简单解读
+                </h4>
+                <div id="res-description" class="text-gray-700 leading-relaxed text-sm space-y-4"></div>
+                <div class="mt-6 p-4 bg-gray-50 rounded-xl border border-gray-100 italic text-sm text-gray-500 flex items-start gap-2">
+                    <span class="shrink-0 text-base">💡</span>
+                    <span id="res-advice">一句忠告...</span>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h4 class="text-lg font-bold mb-4 px-1">十维度评分</h4>
+                <div id="dimensions-container"></div>
+            </div>
+
+            <button onclick="location.reload()" class="btn-theme w-full py-4 rounded-xl flex justify-center items-center gap-2 font-bold shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                重新测试
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "你刷到一篇「21天冥想改变人生」的文章，第一反应？", options: [
+                { text: "改变人生？先改变我的闹钟吧，我起不来", scores: ["404", "NULL"] },
+                { text: "有对照组吗？样本量多大？", scores: ["CPU", "DISS"] },
+                { text: "已报名！顺便下单了同款冥想垫和精油", scores: ["ATM"] },
+                { text: "转发三个朋友：姐妹们，一起来！", scores: ["WIFI", "MAMA"] },
+                { text: "我试过，第三天就忘了这件事的存在", scores: ["EMO"] },
+                { text: "21天也叫修行？我已经做了三年了", scores: ["VIP"] }
+            ]},
+            { q: "聚会上有人突然开始聊\"灵魂转世\"\"宇宙能量\"，你？", options: [
+                { text: "有意思，但我需要 more evidence", scores: ["404", "CPU"] },
+                { text: "我上辈子可能是只猫吧（继续吃东西）", scores: ["NULL"] },
+                { text: "终于有人聊这个了！你知道吗我……", scores: ["UFO", "VIP"] },
+                { text: "微笑点头，心想：这桌人可真行", scores: ["DISS", "BYE"] },
+                { text: "开始疯狂分享共鸣，仿佛找到组织", scores: ["NPC", "BOOK"] },
+                { text: "悄悄录了一段，回头发社媒", scores: ["WIFI"] }
+            ]},
+            { q: "好朋友深夜发消息说最近很迷茫、很难受，你会？", options: [
+                { text: "发了一堆爱心：\"宝贝一切都会好的✨\"", scores: ["NPC"] },
+                { text: "打了一大段分析，从原生家庭聊到性格类型", scores: ["CPU", "MAMA"] },
+                { text: "\"这是你的成长课题，我陪着你但没法替你走\"", scores: ["BYE"] },
+                { text: "直接打电话：\"出来，我请你吃饭，别想虚的\"", scores: ["404", "DISS"] },
+                { text: "已读了……但真不知道该说什么", scores: ["NULL", "EMO"] },
+                { text: "推荐了三个老师和五本书", scores: ["BOOK", "ATM"] }
+            ]},
+            { q: "如果生活是一场修行，你目前的方式最接近哪种？", options: [
+                { text: "看书、听播客、看视频——理论储备惊人，实践约等于零", scores: ["BOOK", "CPU"] },
+                { text: "靠身体——运动、瑜伽、跳舞、散步，动了才有感觉", scores: ["POSE", "MOVE"] },
+                { text: "靠消费——好的工具是好的开始嘛（信用卡已阵亡）", scores: ["ATM"] },
+                { text: "靠社交——和\"同频\"的人在一起就是最好的充电", scores: ["WIFI", "NPC"] },
+                { text: "靠发呆——我觉得什么都不做也是修行的一种", scores: ["NULL", "BYE"] },
+                { text: "不知道在修什么，但确实活得挺累的", scores: ["EMO"] }
+            ]},
+            { q: "有人在你面前大谈\"高维意识\"\"灵魂使命\"，你的内心OS？", options: [
+                { text: "你说的每个字我都认识，但连在一起就是另一种语言", scores: ["404"] },
+                { text: "有意思，但这套逻辑能自洽吗？让我想想……", scores: ["DISS", "CPU"] },
+                { text: "天哪我也有这种感觉！！终于有人懂了！", scores: ["UFO", "NPC"] },
+                { text: "对对对（掏出小本本开始记）", scores: ["BOOK"] },
+                { text: "我以前也这么想，但现在不太确定了", scores: ["EMO"] },
+                { text: "嗯嗯嗯（脑子已经在想晚上吃什么了）", scores: ["NULL"] }
+            ]},
+            { q: "关于\"花钱学习/提升自己\"这件事，你的态度？", options: [
+                { text: "该花花，投资自己不能省", scores: ["ATM"] },
+                { text: "免费资源够学一辈子了，花什么钱", scores: ["DISS", "404"] },
+                { text: "花过不少，有的值，有的……咱不提了", scores: ["EMO", "BOOK"] },
+                { text: "学完要输出呀！我一般会发笔记分享", scores: ["WIFI", "MAMA"] },
+                { text: "其实我已经在教别人了", scores: ["VIP", "PUA"] },
+                { text: "报过名，但经常学到一半就放弃", scores: ["NULL"] }
+            ]},
+            { q: "有人\"善意提醒\"你最近状态不太对，你？", options: [
+                { text: "谢谢关心，我去查查怎么调整", scores: ["BOOK", "ATM"] },
+                { text: "你谁啊？凭什么定义我的状态？", scores: ["DISS"] },
+                { text: "……可能吧（默默开始焦虑三天）", scores: ["EMO"] },
+                { text: "嗯好的~（该干嘛干嘛，已经忘了）", scores: ["NULL", "404"] },
+                { text: "不可能，我每天都在做清理/练习", scores: ["VIP", "UFO"] },
+                { text: "等等，你自己状态好吗？来我先帮你看看", scores: ["MAMA", "PUA"] }
+            ]},
+            { q: "你发了一条关于个人成长/感悟的内容，最希望得到什么回应？", options: [
+                { text: "我不发这种东西", scores: ["404", "NULL"] },
+                { text: "很多人点赞转发（数据好看最重要）", scores: ["WIFI"] },
+                { text: "有一个人认真说\"这正是我需要的\"", scores: ["NPC", "MAMA"] },
+                { text: "有人提出不同看法，来一场有质量的讨论", scores: ["CPU", "DISS"] },
+                { text: "发完就后悔了，过一小时偷偷删掉", scores: ["EMO"] },
+                { text: "我只分享干货和资源链接，不发感悟", scores: ["BOOK"] }
+            ]},
+            { q: "你的理想周末更接近？", options: [
+                { text: "关机消失，一个人待着，谁也别找我", scores: ["NULL"] },
+                { text: "参加一个新的工作坊/课程/体验活动", scores: ["BOOK", "ATM"] },
+                { text: "户外运动、瑜伽、跳舞——让身体说话", scores: ["MOVE", "POSE"] },
+                { text: "约几个朋友，聊聊天顺便帮对方理理思路", scores: ["MAMA", "NPC"] },
+                { text: "整理最近看的内容，输出点什么", scores: ["CPU", "WIFI"] },
+                { text: "没有理想周末，我现在连周中都没搞明白", scores: ["EMO", "BYE"] }
+            ]},
+            { q: "说到底，\"灵性\"或\"自我探索\"对你来说是什么？", options: [
+                { text: "一套工具，好用就拿来，不好用就放下", scores: ["MOVE", "POSE", "404"] },
+                { text: "一种需要严肃对待的知识体系，不能瞎搞", scores: ["CPU", "BOOK"] },
+                { text: "说不清楚，但我就是被吸引，停不下来", scores: ["EMO", "UFO"] },
+                { text: "一种生活方式，我已经在里面很久了", scores: ["VIP", "NPC"] },
+                { text: "坦白讲……有时候是一种逃避吧", scores: ["NULL", "BYE"] },
+                { text: "一个值得观察的社会现象（微笑）", scores: ["DISS", "WIFI"] }
+            ]},
+            { q: "你手机里最可能存在的app组合是？", options: [
+                { text: "外卖+视频+游戏，精神食粮不如物质食粮", scores: ["404"] },
+                { text: "冥想app+塔罗app+月相日历+水晶图鉴", scores: ["UFO", "ATM"] },
+                { text: "小红书/知乎——搜\"冥想有用吗\"搜了八百遍", scores: ["BOOK", "EMO"] },
+                { text: "播客+Notion+飞书——学习管理一条龙", scores: ["CPU", "MOVE"] },
+                { text: "微信群20个，每个都和\"成长\"有关", scores: ["WIFI", "NPC"] },
+                { text: "最近在清理app，觉得少即是多", scores: ["BYE", "NULL"] }
+            ]},
+            { q: "如果可以拥有一种超能力，你选？", options: [
+                { text: "读心术——知道别人在想什么多好", scores: ["MAMA", "EMO"] },
+                { text: "时间暂停——终于可以把待看清单消灭了", scores: ["BOOK", "CPU"] },
+                { text: "瞬移——去所有想去的能量场/圣地打卡", scores: ["POSE", "ATM"] },
+                { text: "无限说服力——让所有人都能理解我的想法", scores: ["PUA", "WIFI"] },
+                { text: "隐身——安静待着不被打扰就好", scores: ["NULL", "BYE"] },
+                { text: "不需要，当普通人挺好的", scores: ["404", "DISS"] }
+            ]},
+            { q: "你对\"每个人都有自己的功课/课题\"这句话的看法？", options: [
+                { text: "这不就是\"活该\"的灵性版吗？", scores: ["DISS", "404"] },
+                { text: "有道理，但不能用来绑架别人", scores: ["CPU", "BYE"] },
+                { text: "深有体会，我正在经历自己的课题", scores: ["EMO", "UFO"] },
+                { text: "是的，所以我在帮别人认识他们的课题", scores: ["PUA", "MAMA"] },
+                { text: "听过很多遍了，现在无感", scores: ["NPC", "NULL"] },
+                { text: "嗯嗯记下来了（掏笔记本）", scores: ["BOOK"] }
+            ]},
+            { q: "朋友圈里突然流行一种新的身心灵方法，你？", options: [
+                { text: "先观望，看看有没有人翻车", scores: ["DISS", "CPU"] },
+                { text: "立刻搜索全网评价+原理解析", scores: ["BOOK"] },
+                { text: "已经报名了，钱已经花了", scores: ["ATM", "POSE"] },
+                { text: "写了一篇\"深度体验报告\"发出来", scores: ["WIFI", "VIP"] },
+                { text: "朋友圈？我好久没刷了", scores: ["NULL", "BYE"] },
+                { text: "约朋友一起去试，顺便照顾大家", scores: ["MAMA", "NPC"] }
+            ]},
+            { q: "有人说\"你变了\"，你的反应？", options: [
+                { text: "\"谢谢，我确实在成长\"", scores: ["MOVE", "VIP"] },
+                { text: "\"变了吗？我没觉得啊\"", scores: ["NULL", "404"] },
+                { text: "\"你是不是不喜欢现在的我？\"（开始焦虑）", scores: ["EMO"] },
+                { text: "\"变是正常的，不变才有问题\"（然后讲了20分钟道理）", scores: ["PUA", "CPU"] },
+                { text: "\"嗯，要不要聊聊？你最近还好吗？\"", scores: ["MAMA", "NPC"] },
+                { text: "\"是不是因为我最近分享太多了……\"", scores: ["WIFI", "DISS"] }
+            ]},
+            { q: "如果要给你的\"灵性之旅\"写一句墓志铭，你选？", options: [
+                { text: "\"这里躺着一个从未出发的人\"", scores: ["404", "NULL"] },
+                { text: "\"TA买了所有的票，但大部分演出都没去\"", scores: ["BOOK", "ATM"] },
+                { text: "\"TA哭过、笑过、信过、怀疑过，然后继续走了\"", scores: ["EMO", "BYE"] },
+                { text: "\"TA不信任何主义，但尊重所有体验\"", scores: ["DISS", "CPU"] },
+                { text: "\"TA帮过很多人，希望也帮到了自己\"", scores: ["MAMA", "MOVE"] },
+                { text: "\"请扫码关注TA的公众号获取更多内容\"", scores: ["WIFI", "PUA", "VIP"] }
+            ]}
+        ];
+
+        const typesData = {
+            "404": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=404", name: "灵性绝缘体", tagline: "你跟灵性之间隔了一堵防火墙", rarity: "高频", color: "#6B7280", desc: "别人谈能量你谈热量，别人说频率你说WiFi信号。你不是不信——你只是觉得这些事跟你没有任何关系。你活得非常具体：饿了吃饭，困了睡觉，迷茫了刷视频。灵性世界对你来说像另一个平行宇宙，你尊重但完全没有访问的兴趣。", advice: "不相信也是一种态度，但偶尔抬头看看天空，不需要理由。" },
+            "NULL": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=NULL", name: "佛系挂机", tagline: "你在灵性世界处于永久待机状态", rarity: "高频", color: "#9CA3AF", desc: "你的存在状态是\"在线但离开\"。对灵性不反感也不热衷，别人说什么你\"嗯嗯嗯\"地听着，但脑子已经飘去想晚饭吃什么了。你不是不信，也不是信，你只是……真的懒得想。别人修行你散步，别人觉醒你发呆，活得松弛自在，佛系到佛祖都得给你点赞。", advice: "放空是一种天赋，但偶尔主动好奇一下，你可能会发现意外的惊喜。" },
+            "CPU": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=CPU", name: "灵性处理器", tagline: "你用理性解构一切玄学", rarity: "高频", color: "#3B82F6", desc: "你的大脑是一台超频运转的处理器，任何灵性概念进入你的系统都会被自动拆解、分析、交叉验证。你看冥想的论文比做冥想的时间多，你对脉轮的理论知识超过大多数灵性导师——但你的身体可能一次都没感受过。你相信可以被解释的一切，也随时准备推翻自己的结论。", advice: "试试关掉大脑十分钟，有些东西不用理解，只需要体验。" },
+            "DISS": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=DISS", name: "灵性评论员", tagline: "你站在灵性圈外围，冷眼旁观并评分", rarity: "高频", color: "#EF4444", desc: "你是灵性圈的豆瓣评分员，冷静、精准、毒舌。你可能没亲自体验过多少灵性项目，但你对每个流派的优缺点都如数家珍。你的怀疑精神令人敬佩，但你的嘴有时候也令人害怕。\"这不就是安慰剂效应吗\"是你的口头禅，\"有对照组吗\"是你的第二口头禅。", advice: "评论是安全的，参与是勇敢的。试试放下评分卡，跳进去体验一次。" },
+            "EMO": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=EMO", name: "灵性情绪包", tagline: "你的眼泪是灵性最忠实的载体", rarity: "高频", color: "#EC4899", desc: "一段冥想音乐能让你哭，一句\"你已经很努力了\"能让你哭，甚至别人的故事也能让你哭。你的情绪像一面灵敏的镜子，映照着灵性世界的每一寸触动。你活得非常真实，但也非常累——因为你接收的信号太多了，而过滤器不太够用。", advice: "情绪是信使，不是主人。允许它来，也允许它走。" },
+            "BOOK": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=BOOK", name: "灵性囤书党", tagline: "你的书架比你的灵魂走得更远", rarity: "高频", color: "#8B5CF6", desc: "你读过的灵性书籍够开一个小型图书馆，你收藏的课程够学到下辈子。你相信知识就是力量，但有时候也隐约感觉到：读了那么多，生活好像也没有翻天覆地的变化。你不是不想行动——你只是总觉得\"还差一本书就够了\"。你的收藏夹是一座金矿。", advice: "放下书本，去做一件你读过但从未尝试过的事情。" },
+            "WIFI": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=WIFI", name: "灵性转发站", tagline: "你是身心灵圈的人形扩音器", rarity: "高频", color: "#10B981", desc: "看到好内容第一反应是分享，学了新知识第一件事是发笔记。你的朋友圈是一部灵性百科全书，你的群聊消息列表是一个非官方学习社区。你相信好东西要让更多人看到，传播本身就是你的修行方式。你是灵性圈里的新闻主播。", advice: "分享之前，先消化。你转发的内容，有多少真正变成了你自己的体验？" },
+            "MAMA": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=MAMA", name: "灵性老妈", tagline: "你把全世界都当成了需要投喂的孩子", rarity: "中高频", color: "#F59E0B", desc: "朋友一有情绪波动你第一个冲上去，陌生人在群里诉苦你也忍不住私聊关心，聚会上你永远是负责照顾所有人感受的那个人。你天生共情力爆表，能量的80%都花在别人身上。你是灵性世界里的全职妈妈——24小时在线，随叫随到。", advice: "你不需要拯救每一个人。先把自己的氧气面罩戴好。" },
+            "NPC": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=NPC", name: "灵性NPC", tagline: "你在灵性世界里开启了自动巡航模式", rarity: "中高频", color: "#6B7280", desc: "你在灵性世界里开启了自动巡航模式。老师推荐什么你就学什么，朋友分享什么你就跟着体验什么。你不抗拒也不主导，像一个温和的跟随者。你的灵性之路是一条被安排好的路线，你走得很稳，但从没拐过弯。", advice: "关掉自动导航，走一条没人推荐过的路，看看会遇见什么。" },
+            "ATM": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=ATM", name: "灵性氪金玩家", tagline: "你的灵性成长史就是一部消费流水账", rarity: "中频", color: "#D4A847", desc: "水晶、精油、颂钵、塔罗牌、线上课、线下工作坊——你的购物车比你的灵魂还丰盛。你真诚地相信好的工具可以加速成长，而你也确实通过这些消费获得了不少好体验。只是……你有时候也分不清，到底是在为成长买单，还是在用消费填补空缺。", advice: "最贵的灵性工具是免费的——安静地跟自己待一会儿。" },
+            "BYE": { imageUrl: "https://api.dicebear.com/7.x/bottts/svg?seed=BYE", name
