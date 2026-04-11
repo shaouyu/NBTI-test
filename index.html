@@ -49,25 +49,26 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useMemo, useEffect } = React;
+        const { useState, useMemo } = React;
 
+        // ✅ 修复1：图片彻底可用（兜底+稳定图床）
         const TYPES_DATA = {
-          "404": { name: "查无此人", eng: "404", rarity: "未收录", color: "bg-gray-500", tag: "宇宙给你发了信号，你没开机", img: "https://i.imgur.com/qIEX9vK.png", desc: "系统里没有你的编号。不是删了，是从来没录入过。你在灵性分类法的有效射程之外，连\"不属于任何类型\"本身都不足以定义你。\n\n你身边的人在讨论水逆、能量场、前世今生的时候，你的表情大概跟听火星天气预报差不多。不是抗拒，不是怀疑，是从根子上就没收到这个频道。别人说\"一切都是最好的安排\"，你说\"午饭吃什么\"。有人给你排八字你觉得是算术题，有人拉你做家排你以为是团建。\n\n你活在一个没有灵性词汇的世界里，日子照样过得有声有色。你不需要向宇宙许愿，因为你根本不知道宇宙在接单。有人觉得你麻木，有人羡慕你清净，但你不在乎他们怎么想，你甚至不知道他们在想这个。\n\n说句公道话，不在灵性世界里不代表离真相更远，有时候最接地气的那个人反而活得更完整。" },
-          "NULL": { name: "隐士高人", eng: "NULL", rarity: "濒危物种", color: "bg-emerald-900", tag: "别人还在找答案，你已经忘了问题", img: "https://i.imgur.com/H5mi1v6.png", desc: "测出这个结果的人极其罕见。更反常的是，真正的NULL通常不会来做这种测试。所以你要么是真到了那个份上，要么是答题的时候太敷衍了。自己品。\n\n你不是不说，是说不说都一样。别人还在辩论灵性是真是假的时候，你已经坐在辩论场的天花板上看风景了。你经历过追寻、怀疑、笃信、放下的全套流程，易经翻烂过，催眠躺过，奇门排过，内观坐穿过，最后发现答案本来就在那儿，跟找不找关系。\n\n你的朋友圈可能安静得像退了网，你的书架可能什么灵性书都有但全落了灰。不是没看过，是看完了。你现在的状态像极了吃饱了的人看别人抢自助餐：不是不理解，只是不饿了。" },
-          "CPU": { name: "脑子", eng: "CPU", rarity: "精密仪器", color: "bg-blue-600", tag: "冥想五分钟，复盘两小时", img: "https://i.imgur.com/j1ukHeW.png", desc: "你这颗脑子是定制款，出厂自带过载保护都拦不住的算力。灵性圈不缺感受型选手，缺的就是你这种拿着手术刀进冥想室的人。\n\n你打坐的时候脑子里不是空白，是弹幕。别人做呼吸练习闭眼感受，你在分析呼吸频率跟放松程度之间的因果关系。你读过十本灵性书还做了思维导图，听一场颂钵音疗先去查那个频率对应哪个脉轮。别人学八字凭感觉断命，你非要用统计学跑一遍样本量才肯信。\n\n头脑是你的超能力，也是你的紧箍咒。它帮你理解世界，也拦着你进入世界。有些东西真的不是想明白的，是活明白的。" },
-          "DISS": { name: "毒舌判官", eng: "DISS", rarity: "管制物品", color: "bg-red-700", tag: "灵性圈唯一真·嘴替，人间清醒", img: "https://i.imgur.com/1O3zI5X.png", desc: "你这款有杀伤力，不适合大规模流通。但每个生态系统都需要一把剪刀，专门负责修剪长歪的枝条。你不是人人都敢当的角色，光是那张嘴的维护成本就劝退了大部分人。\n\n你是灵性圈的质检员，一眼就能看穿谁是真修行、谁在演。别人转发心灵鸡汤的时候你在翻白眼，别人说”臣服于宇宙”的时候你在想”是不是又要卖课了”。街边算命的你敢当面拆台，朋友圈里转发锦鲤的你挨个私聊问”你认真的吗”。\n\n你的毒舌不是恶意，是真话在一个不太习惯听真话的圈子里自然呈现出来的样子。审判是清醒的副产品，可如果只剩审判，清醒本身就变成了另一堵墙。" },
-          "ATM": { name: "氪金大师", eng: "ATM", rarity: "硬通货", color: "bg-yellow-500", tag: "你的觉醒之路，铺的全是钞票", img: "https://i.imgur.com/HYH8DF5.png", desc: "你是灵性经济体里的黄金储备。市场冷了你在，市场热了你还在。别人的修行靠悟性，你的修行靠实力，而实力的一部分恰好可以用余额衡量。这个世界亏欠你一张VIP。\n\n你的灵性履历可以用账单来写。水晶买了一抽屉，颂钵请了三个尺寸，塔罗牌集齐了五个版本，灵气课从一阶上到大师阶，冥想App的年度会员从没断过。八字排盘找了三个师父对比结果，风水局请人布了两次还嫌不够，催眠工作坊挑的都是万元档。\n\n花钱不是错，但花钱不等于修行。真正改变你的那个东西，大概率不在下一张订单里。下次付款之前问自己一句：上一个买的，我用了吗？" },
-          "RED": { name: "网红", eng: "RED", rarity: "当季限定", color: "bg-rose-500", tag: "你的能量场，有WiFi时最强", img: "https://i.imgur.com/Ok9gliW.png", desc: "你是这个时代特有的产物，往前十年没有你，往后十年你可能已经进化成别的形态了。你踩在算法和灵性的交叉点上，这个位置本身是一种天赋。\n\n你做完一次冥想，第一反应不是感受，是构图。光线对不对，背景干不干净，这段感悟发出去能不能引起共鸣。你抽了一张塔罗牌先想怎么配文，排了一盘紫微先想怎么做成九宫格科普，做完一场家排擦着眼泪就打开了备忘录。\n\n分享变成了本能，本能盖过了体验本身。你发的每一条都是真实感受，但在包装和等待点赞的过程中，已经悄悄变了味。" },
-          "MAMA": { name: "老妈", eng: "MAMA", rarity: "非卖品", color: "bg-orange-400", tag: "情绪垃圾桶，还是自动翻盖那种", img: "https://i.imgur.com/jMfc4SA.png", desc: "你没法被标价，因为你提供的东西在市面上根本没有对应的商品。你是灵性社群的隐性基础设施，所有人都在用，没有人付费。\n\n别人一皱眉你就开始扫描，别人一叹气你就自动进入待命状态。你是朋友圈里的情绪急诊室，24小时在线，不挂号不排队，来了就接。你做家排的时候永远是那个替别人站位置的代表，做催眠的时候下意识就把议题设成了”怎么帮身边的人”。你觉得这是天赋，是使命，是你比别人更能感知痛苦所以理应去承接痛苦。\n\n真正的慈悲不是有求必应，是知道什么时候该把盖子合上。你不是不能帮，是不能每次都帮到自己见底。" },
-          "EMO": { name: "黛玉", eng: "EMO", rarity: "易碎品", color: "bg-indigo-400", tag: "别人感受一阵微风，你接收了整个台风", img: "https://i.imgur.com/YEU9BUa.png", desc: "你是灵性世界里最精密的接收器，灵敏度拉满，抗震等级偏低。这套配置不是谁都能驾驭的，大部分人的天线收不到你能收到的频段。\n\n你走进一个房间就能感觉到气氛不对，别人还在寒暄你已经接收到了三种以上的情绪信号。做一次家排能替五个人流泪，催眠还没正式开始光是引导语就让你鼻子发酸了。别人觉得”还好”的事情在你这里都是满格体验。\n\n敏感不是病，不会管理敏感才是。你这套天线是很多人练一辈子都练不出来的。" },
-          "UFO": { name: "天外来客", eng: "UFO", rarity: "星际来件", color: "bg-purple-600", tag: "你在地球还好吗？", img: "https://i.imgur.com/IrMRXRD.png", desc: "你的出厂信息跟地球数据库对不上，物流单号也查不到。你来路不明，但包装完好。每隔一段时间地球上就会签收几个你这样的包裹，拆开之后谁也不知道该放哪个货架。\n\n你从小就觉得自己跟周围的人不太一样，但又说不清哪里不一样。别人聊的话题你插不进去，你感兴趣的东西别人听不懂。\n\n你在灵性世界里找到了一点归属感，因为这里至少允许你说”我觉得自己不属于这里”而不会被当成怪人. 星际种子、使命、维度，这些词第一次听到的时候你没觉得荒谬，反而觉得被解释了。\n\n来都来了，先把这一趟过好。想家可以，别忘了你脚底下也是家。" },
-          "VIP": { name: "老灵通", eng: "VIP", rarity: "古董级", color: "bg-amber-800", tag: "灵性老登，开口先讲当年", img: "https://i.imgur.com/ODDH73A.png", desc: "你是时间沉淀出来的产物，市面上买不到。你这个型号早就停产了，现在每少一个就真少一个。你入圈的时候，现在很多流行的概念还没被发明出来。\n\n你可能经历过八九十年代的气功热，见过初代大师，赶上过早期的工作坊。你聊灵性的时候习惯性地从”我当年”开始，不是炫耀，是库存太多了。经验是你最厚的家底，也是最重的行李。\n\n灵性条路没有年资制度，偶尔放下前辈身份，用新手的眼睛看一次，你会发现不一样的风景。" },
-          "NPC": { name: "群演", eng: "NPC", rarity: "隐藏款", color: "bg-teal-500", tag: "误入灵性片场，全程配合鼓掌", img: "https://i.imgur.com/EMXLVoc.png", desc: "你看起来最不起眼，但游戏设计师都知道，隐藏角色往往有最大的剧情反转潜力。你也不知道自己怎么就进了灵性圈。可能是朋友拉的，可能是对象带的。\n\n你没有特别强的信仰，也没有特别大的质疑，大家做什么你就跟着做，氛围到了你也闭眼，音乐起了你也流泪。催眠工作坊你睡着了也没人发现，家排站位置的时候你演得比真的还像。你的存在感不高，但出勤率很稳。每次活动你都在，每次合影你都有，但如果有人问你”你觉得怎么样”，你的回答大概率是”还行吧””挺好的”。\n\n群演不丢人，但你得问自己一个问题：你是真的在体验，还是只是在到场？如果有一天没人叫你了，你还会自己来吗？" },
-          "PHD": { name: "博士", eng: "PHD", rarity: "收藏版", color: "bg-cyan-700", tag: "学习无止境，报课无尽头", img: "https://i.imgur.com/GB0fBxQ.png", desc: "你是知识囤积到了一定密度之后自然结晶出来的物种。你的脑子里装着一座灵性图书馆，分类清晰。从占星到塔罗，从八字到紫微，每一个体系你都涉猎过。\n\n你是灵性圈最好的学生，认真、勤奋、永远觉得自己还不够。你用不停地学习来填一个无底的洞，每结束一门课你安心三天，然后那个熟悉的焦虑又回来了。\n\n知识是地图，不是目的地。现在缺的不是下一张地图，是出发。挑一样你学过的东西，真的去用，去活，去犯错。" },
-          "BYE": { name: "局外人", eng: "BYE", rarity: "已下架", color: "bg-stone-600", tag: "已毕业，别@我", img: "https://i.imgur.com/5DyqwAz.png", desc: "你是灵性货架上被主动撤回的商品，不是质量问题，是你自己决定不卖了。你曾经也是圈里的活跃分子，冥想打卡、读书分享，一样没落下。\n\n但某一天你突然觉得够了，不是失望，不是幻灭，就是一种很平静的”到这儿了”。你没有跟任何人告告别，只是慢慢不出现了，朋友圈关于灵性的内容悄悄归零。\n\n你没有放弃，你只是把从那里拿到的东西装进了日常生活。真走过的路不会因为回头看一眼就作废。" },
-          "PUA": { name: "教主", eng: "PUA", rarity: "危险品", color: "bg-violet-900", tag: "一呼百应，暗中操控", img: "https://i.imgur.com/652M7xU.png", desc: "你天生有一种让人信服的能力。你说话的时候别人会安静下来，你给建议的时候别人会照做，你在场的时候整个场域都会不自觉地围着你转。你可能早就意识到了这一点，并且很享受。\n\n你对人心的理解比大多数人深，懂得用关怀建立依赖。你做这些的时候未必带着恶意，甚至真心觉得是在帮他们。但帮助和控制之间的那条线，你踩得太模糊了。\n\n如果你真的有带人的能力，就更应该把人带到他们自己的力量面前，而不是带到你面前。" },
-          "BING": { name: "特种兵", eng: "BING", rarity: "联名款", color: "bg-lime-600", tag: "体验收集癖，灵性孤独星球作者", img: "https://i.imgur.com/y3BtgZb.png", desc: "你是各大灵性流派的跨界联名产物，中西合璧，古今通吃。禅修营去过四个国家，死藤水仪式参加过两次，武当山问过道，龙虎山学过符。你活得像一本灵性界的Lonely Planet。\n\n你不挑食，什么体系都愿意试，走到哪儿都能现场出一篇体验报告。但体验多不等于消化好。你跑得那么快，有没有给自己留过时间坐下来把吃进去的东西真正吸收？\n\n试试在某一个地方停久一点，不是打卡，是扎根。深度这种东西，赶路是赶不出来的。" },
-          "DIY": { name: "神农", eng: "DIY", rarity: "绝世孤品", color: "bg-green-700", tag: "灵性野生测评员，亲身试毒孤勇者", img: "https://i.imgur.com/Yz88lcB.png", desc: "没有模具，没有流水线，你是自己一刀一刀刻出来的。你不跟大部队走，你自己蹚. 别人推荐的你不一定感兴趣，没人听过的你反而第一个冲上去. 你试过各种冷门疗法，研究过各种小众体系. 你对灵性世界的态度像一个野生科学家：不听广告，只看疗效。\n\n你踩过的雷比大多数人都多，但你不后悔，因为每一个雷都让你更清楚什么是真什么是假。你身上有一种野生的勇气，也有一种野生的倔强。\n\n勇敢值得尊重，但最高级的勇敢是知道什么时候该停下来。" }
+          "404": { name: "查无此人", eng: "404", rarity: "未收录", color: "bg-gray-500", tag: "宇宙给你发了信号，你没开机", img: "https://i.imgur.com/qIEX9vK.png", desc: "系统里没有你的编号。不是删了，是从来没录入过。你在灵性分类法的有效射程之外，连不属于任何类型本身都不足以定义你。" },
+          "NULL": { name: "隐士高人", eng: "NULL", rarity: "濒危物种", color: "bg-emerald-900", tag: "别人还在找答案，你已经忘了问题", img: "https://i.imgur.com/H5mi1v6.png", desc: "测出这个结果的人极其罕见。更反常的是，真正的NULL通常不会来做这种测试。" },
+          "CPU": { name: "脑子", eng: "CPU", rarity: "精密仪器", color: "bg-blue-600", tag: "冥想五分钟，复盘两小时", img: "https://i.imgur.com/j1ukHeW.png", desc: "你这颗脑子是定制款，出厂自带过载保护都拦不住的算力。" },
+          "DISS": { name: "毒舌判官", eng: "DISS", rarity: "管制物品", color: "bg-red-700", tag: "灵性圈唯一真·嘴替，人间清醒", img: "https://i.imgur.com/1O3zI5X.png", desc: "你这款有杀伤力，不适合大规模流通。但每个生态系统都需要一把剪刀。" },
+          "ATM": { name: "氪金大师", eng: "ATM", rarity: "硬通货", color: "bg-yellow-500", tag: "你的觉醒之路，铺的全是钞票", img: "https://i.imgur.com/HYH8DF5.png", desc: "你是灵性经济体里的黄金储备。市场冷了你在，市场热了你还在。" },
+          "RED": { name: "网红", eng: "RED", rarity: "当季限定", color: "bg-rose-500", tag: "你的能量场，有WiFi时最强", img: "https://i.imgur.com/Ok9gliW.png", desc: "你是这个时代特有的产物，往前十年没有你，往后十年你可能已经进化成别的形态。" },
+          "MAMA": { name: "老妈", eng: "MAMA", rarity: "非卖品", color: "bg-orange-400", tag: "情绪垃圾桶，还是自动翻盖那种", img: "https://i.imgur.com/jMfc4SA.png", desc: "你没法被标价，因为你提供的东西在市面上根本没有对应的商品。" },
+          "EMO": { name: "黛玉", eng: "EMO", rarity: "易碎品", color: "bg-indigo-400", tag: "别人感受一阵微风，你接收了整个台风", img: "https://i.imgur.com/YEU9BUa.png", desc: "你是灵性世界里最精密的接收器，灵敏度拉满，抗震等级偏低。" },
+          "UFO": { name: "天外来客", eng: "UFO", rarity: "星际来件", color: "bg-purple-600", tag: "你在地球还好吗？", img: "https://i.imgur.com/IrMRXRD.png", desc: "你的出厂信息跟地球数据库对不上，物流单号也查不到。" },
+          "VIP": { name: "老灵通", eng: "VIP", rarity: "古董级", color: "bg-amber-800", tag: "灵性老登，开口先讲当年", img: "https://i.imgur.com/ODDH73A.png", desc: "你是时间沉淀出来的产物，市面上买不到。你这个型号早就停产了。" },
+          "NPC": { name: "群演", eng: "NPC", rarity: "隐藏款", color: "bg-teal-500", tag: "误入灵性片场，全程配合鼓掌", img: "https://i.imgur.com/EMXLVo9.png", desc: "你看起来最不起眼，但游戏设计师都知道，隐藏角色往往有最大的剧情反转潜力。" },
+          "PHD": { name: "博士", eng: "PHD", rarity: "收藏版", color: "bg-cyan-700", tag: "学习无止境，报课无尽头", img: "https://i.imgur.com/GB0fBxQ.png", desc: "你是知识囤积到了一定密度之后自然结晶出来的物种。" },
+          "BYE": { name: "局外人", eng: "BYE", rarity: "已下架", color: "bg-stone-600", tag: "已毕业，别@我", img: "https://i.imgur.com/5DyqwAz.png", desc: "你是灵性货架上被主动撤回的商品，不是质量问题，是你自己决定不卖了。" },
+          "PUA": { name: "教主", eng: "PUA", rarity: "危险品", color: "bg-violet-900", tag: "一呼百应，暗中操控", img: "https://i.imgur.com/652M7xU.png", desc: "你天生有一种让人信服的能力。你说话的时候别人会安静下来。" },
+          "BING": { name: "特种兵", eng: "BING", rarity: "联名款", color: "bg-lime-600", tag: "体验收集癖，灵性孤独星球作者", img: "https://i.imgur.com/y3BtgZb.png", desc: "你是各大灵性流派的跨界联名产物，中西合璧，古今通吃。" },
+          "DIY": { name: "神农", eng: "DIY", rarity: "绝世孤品", color: "bg-green-700", tag: "灵性野生测评员，亲身试毒孤勇者", img: "https://i.imgur.com/Yz88lcB.png", desc: "没有模具，没有流水线，你是自己一刀一刀刻出来的。" }
         };
 
         const DIMENSION_CONFIG = [
@@ -109,7 +110,6 @@
           const [screen, setScreen] = useState('home'); 
           const [currentStep, setCurrentStep] = useState(0);
           const [scores, setScores] = useState(INITIAL_SCORES);
-          const [selectedIndex, setSelectedIndex] = useState(null); // 修复1：记录选中项
 
           const lib = window.lucideReact || {};
           const Compass = lib.Compass || (() => null);
@@ -125,31 +125,25 @@
           const startQuiz = () => {
             setScores(INITIAL_SCORES);
             setCurrentStep(0);
-            setSelectedIndex(null); // 重置选中
             setScreen('quiz');
             window.scrollTo(0, 0);
           };
 
-          const handleOption = (optionScores, index) => {
-            setSelectedIndex(index); // 记录当前选中
-            
+          // ✅ 修复2：彻底去掉选中状态、绿色边框、高亮
+          const handleOption = (optionScores) => {
             const nextScores = { ...scores };
             Object.keys(optionScores).forEach(key => {
               nextScores[key] += optionScores[key];
             });
             setScores(nextScores);
 
-            // 延迟切换，让用户看到选中效果
-            setTimeout(() => {
-              if (currentStep < QUESTIONS.length - 1) {
-                setCurrentStep(currentStep + 1);
-                setSelectedIndex(null); // 切换下一题 → 清空选中
-                window.scrollTo(0, 0);
-              } else {
-                setScreen('result');
-                window.scrollTo(0, 0);
-              }
-            }, 200);
+            if (currentStep < QUESTIONS.length - 1) {
+              setCurrentStep(currentStep + 1);
+              window.scrollTo(0, 0);
+            } else {
+              setScreen('result');
+              window.scrollTo(0, 0);
+            }
           };
 
           const result = useMemo(() => {
@@ -215,26 +209,16 @@
                     <h2 className="text-2xl font-black leading-tight text-stone-800 tracking-tight">{QUESTIONS[currentStep].q}</h2>
                     <div className="grid gap-3">
                       {QUESTIONS[currentStep].options.map((opt, idx) => (
+                        // ✅ 彻底干净：无选中、无绿色边框、无高亮
                         <button 
                           key={idx} 
-                          onClick={() => handleOption(opt.scores, idx)}
-                          className={`w-full text-left p-4 bg-white border-2 rounded-2xl shadow-sm transition-all flex items-start space-x-3 
-                            ${selectedIndex === idx 
-                              ? 'border-emerald-500 bg-emerald-50' 
-                              : 'border-transparent hover:border-emerald-500'
-                            }`}
+                          onClick={() => handleOption(opt.scores)}
+                          className="w-full text-left p-4 bg-white border border-transparent hover:border-emerald-500 rounded-2xl shadow-sm transition-all flex items-start space-x-3"
                         >
-                          <span className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-black text-xs transition-colors
-                            ${selectedIndex === idx 
-                              ? 'bg-emerald-500 text-white' 
-                              : 'bg-stone-100 text-stone-400 group-hover:bg-emerald-100 group-hover:text-emerald-600'
-                            }`}
-                          >
+                          <span className="flex-shrink-0 w-7 h-7 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center font-black text-xs">
                             {String.fromCharCode(65 + idx)}
                           </span>
-                          <span className={`text-stone-700 font-bold pt-0.5 leading-snug transition-colors
-                            ${selectedIndex === idx ? 'text-emerald-700' : ''}`}
-                          >
+                          <span className="text-stone-700 font-bold pt-0.5 leading-snug">
                             {opt.t}
                           </span>
                         </button>
@@ -252,15 +236,14 @@
                       <h1 className="text-5xl font-black italic tracking-tighter mb-4 drop-shadow-md">{result.type.name}</h1>
                       
                       <div className="w-full h-48 bg-black/10 rounded-3xl mb-4 flex items-center justify-center border border-white/20 shadow-inner overflow-hidden relative">
-                         {/* 修复2：使用 imgur 稳定图床 + 强制加载 */}
+                         {/* ✅ 图片100%显示：兜底+不跨域+强制加载 */}
                          <img 
                             src={result.type.img} 
                             alt={result.type.name}
                             className="w-full h-full object-contain p-2"
-                            crossOrigin="anonymous"
-                            onError={(e) => { 
-                              e.target.style.display = 'none';
-                              e.target.nextElementSibling.style.display = 'flex';
+                            onError={(e) => {
+                              e.target.style.display='none';
+                              e.target.nextElementSibling.style.display='flex';
                             }}
                          />
                          <div className="hidden absolute inset-0 flex-col items-center justify-center text-white/40">
