@@ -1,18 +1,26 @@
-import React, { useState, useMemo } from 'react';
-import { 
-  Compass, 
-  ChevronRight, 
-  RefreshCw, 
-  Target, 
-  Zap, 
-  Share2, 
-  Award,
-  Info,
-  Image as ImageIcon
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBTI 灵性人格测试</title>
+    <!-- 引入 Tailwind CSS 和 Lucide 图标库 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 引入 React 和 Babel (用于直接在浏览器编译 JSX) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        // 在这里粘贴我在 Canvas 中为你生成的全部 React 代码（从 import 之后开始粘贴）
+        // 注意：删除代码开头的 import 语句，因为 CDN 模式下 React 是全局变量
+        
 
 /**
- * NBTI 完整产品数据定义 (同步最新文案与插画)
+ * NBTI 完整产品数据定义
  */
 const TYPES_DATA = {
   "404": { 
@@ -25,7 +33,7 @@ const TYPES_DATA = {
 
 你活在一个没有灵性词汇的世界里，日子照样过得有声有色。你不需要向宇宙许愿，因为你根本不知道宇宙在接单。有人觉得你麻木，有人羡慕你清净，但你不在乎他们怎么想，你甚至不知道他们在想这个。
 
-说句公道话，不在灵性世界里不代表离真相更远，有时候最接地气的那个人反而活得得更完整。你现在能看到这段话，说明至少有人把这个测试链接塞给了你。看完也别急着翻白眼，万一呢？`
+说句公道话，不在灵性世界里不代表离真相更远，有时候最接地气的那个人反而活得更完整。你现在能看到这段话，说明至少有人把这个测试链接塞给了你。看完也别急着翻白眼，万一呢？`
   },
   "NULL": { 
     name: "隐士高人", eng: "NULL", rarity: "濒危物种", color: "bg-emerald-900", 
@@ -33,7 +41,7 @@ const TYPES_DATA = {
     img: "https://i.imgur.com/H5mi1v6.png",
     desc: `测出这个结果的人极其罕见。更反常的是，真正的NULL通常不会来做这种测试。所以你要么是真到了那个份上，要么是答题的时候太敷衍了。自己品。
 
-你不是不说，是说不说都一样。别人还在辩论灵性是真是假的时候，你已经坐在辩论场的天花板上看风景了。你经历过追寻、怀疑、笃信、放下的全套流程，易经翻烂过，催眠躺过，奇门排过，内观坐穿过，最后发现答案本来就在那儿，跟找不找没关系。
+你不是不说，是说不说都一样。别人还在辩论灵性是真是假的时候，你已经坐在辩论场的天花板上看风景了。你经历过追寻、怀疑、笃信、放下的全套流程，易经翻烂过，催眠躺过，奇门排过，内观坐穿过，最后发现答案本来就在那儿，跟找不找关系。
 
 你的朋友圈可能安静得像退了网，你的书架可能什么灵性书都有但全落了灰。不是没看过，是看完了。你现在的状态像极了吃饱了的人看别人抢自助餐：不是不理解，只是不饿了。
 
@@ -83,7 +91,7 @@ const TYPES_DATA = {
 
 你做完一次冥想，第一反应不是感受，是构图。光线对不对，背景干不干净，这段感悟发出去能不能引起共鸣。你抽了一张塔罗牌先想怎么配文，排了一盘紫微先想怎么做成九宫格科普，做完一场家排擦着眼泪就打开了备忘录。你的灵性生活有一半是活给别人看的，另一半你自己也分不清是体验还是素材采集。
 
-你不是假，你是太熟练了。分享变成了本能，本能盖过了体验本身. 你发的每一条都是真实感受，但真实感受在被包装、发布、等待点赞的过程中，已经悄悄变了味。你的能量场确实存在，只是它的信号强度跟手机信号高度同步。
+你不是假，你是太熟练了。分享变成了本能，本能盖过了体验本身。你发的每一条都是真实感受，但真实感受在被包装、发布、等待点赞的过程中，已经悄悄变了味。你的能量场确实存在，只是它的信号强度跟手机信号高度同步。
 
 试一次不发。做完一件让你有感触的事，忍住，不拍，不写，不分享，让那个感受只属于你自己待一会儿。如果憋不住，至少你知道了问题在哪。`
   },
@@ -119,7 +127,7 @@ const TYPES_DATA = {
 
 你从小就觉得自己跟周围的人不太一样，但又说不清哪里不一样。别人聊的话题你插不进去，你感兴趣的东西别人听不懂。你可能在某个深夜认真想过”我是不是投错了星球”，然后发现这个想法居然让你松了一口气。
 
-你活在人群里，但总有一层透明的隔膜。不是不合群，是你的频道天然就跟主流错开了半格。你在灵性世界里找到了一点归属感，因为这里至少允许你说”我觉得自己不属于这里”而不会被当成怪人. 星际种子、使命、维度，这些词第一次听到的时候你没觉得荒谬，反而觉得被解释了。你也翻过易经、排过奇门，不是为了算事儿，是想看看这套古老的系统里有没有藏着你来这儿的线索。
+你活在人群里，但总有一层透明的隔膜。不是不合群，是你的频道天然就跟主流错开了半格。你在灵性世界里找到了一点归属感，因为这里至少允许你说”我觉得自己不属于这里”而不会被当成怪人。星际种子、使命、维度，这些词第一次听到的时候你没觉得荒谬，反而觉得被解释了。你也翻过易经、排过奇门，不是为了算事儿，是想看看这套古老的系统里有没有藏着你来这儿的线索。
 
 但这里有个温柔的提醒：觉得自己不属于地球，有时候也是一种逃避地球的方式。你确实不一样，这不是幻觉，但不一样不等于不需要落地。你来都来了，先把这一趟过好。想家可以，别忘了你脚底下也是家。`
   },
@@ -165,7 +173,7 @@ const TYPES_DATA = {
     img: "https://i.imgur.com/5DyqwAz.png",
     desc: `你是灵性货架上被主动撤回的商品，不是质量问题，是你自己决定不卖了。能干净利落走掉的人从来不多，大部分人要么走不掉，要么走了又回来。你那个背影，干脆得让人有点羡慕。
 
-你曾经也是圈里的活跃分子，冥想打卡、能量清理、读书分享，一样没落下. 八字排过，风水调过，催眠躺过，家排哭过，该试的你都试了一轮。但某一天你突然觉得够了，不是失望，不是幻灭，就是一种很平静的”到这儿了”。你没有跟任何人告别，只是慢慢不出现了，群消息不回了，活动不报了，朋友圈关于灵性的内容悄悄归零。
+你曾经也是圈里的活跃分子，冥想打卡、能量清理、读书分享，一样没落下。八字排过，风水调过，催眠躺过，家排哭过，该试的你都试了一轮。但某一天你突然觉得够了，不是失望，不是幻灭，就是一种很平静的”到这儿了”。你没有跟任何人告别，只是慢慢不出现了，群消息不回了，活动不报了，朋友圈关于灵性的内容悄悄归零。
 
 你现在过得挺好，该上班上班，该吃饭吃饭，偶尔想起那段日子觉得也不是白费，但确实不想再回去了。有人说你退转了，有人说你放弃了，你听到了也懒得解释。你心里清楚，你没有放弃，你只是把从那里拿到的东西装进了日常生活，然后把入口关上了。
 
@@ -175,7 +183,7 @@ const TYPES_DATA = {
     name: "教主", eng: "PUA", rarity: "危险品", color: "bg-violet-900", 
     tag: "一呼百应，暗中操控", 
     img: "https://i.imgur.com/652M7xU.png",
-    desc: `运输需要特殊许可，使用需要安全距离。你的数量不多，但影响半径极大，一个就能辐射一整个社群. 如果你测出了这个结果还愿意往下看，说明事情没到最坏的地步。
+    desc: `运输需要特殊许可，使用需要安全距离。你的数量不多，但影响半径极大，一个就能辐射一整个社群。如果你测出了这个结果还愿意往下看，说明事情没到最坏的地步。
 
 你天生有一种让人信服的能力。你说话的时候别人会安静下来，你给建议的时候别人会照做，你在场的时候整个场域都会不自觉地围着你转。你可能自己都没意识到这一点，也可能你早就意识到了，并且很享受。
 
@@ -205,7 +213,7 @@ const TYPES_DATA = {
 
 你对灵性世界的态度像一个野生科学家：不听广告，只看疗效，而且疗效必须拿自己当实验对象。你踩过的雷比大多数人都多，但你不后悔，因为每一个雷都让你更清楚什么是真什么是假。你身上有一种野生的勇气，也有一种野生的倔强。
 
-但野生不等于不需要保护。你的身体和精神都是有限度的，不是所有东西都值得亲自试一遍才能下结论。有些前人踩过的坑，看看就行，不必非得自己跳一次才算数。勇敢值得尊重，但最高级的勇敢是知道什么时候该停下来。`
+但野生不等于不需要保护。你的身体和精神都是有限度的，不是所有东西都值得亲自试一遍才能下结论。有些前人踩过的坑，看看就行，不必得自己跳一次才算数。勇敢值得尊重，但最高级的勇敢是知道什么时候该停下来。`
   }
 };
 
@@ -246,7 +254,7 @@ const RARITY_ORDER = ["BING", "DIY", "UFO", "PUA", "VIP", "ATM", "BYE", "MAMA", 
 const INITIAL_SCORES = {"404": 0, "NULL": 0, "CPU": 0, "DISS": 0, "ATM": 0, "RED": 0, "MAMA": 0, "EMO": 0, "UFO": 0, "VIP": 0, "NPC": 0, "PHD": 0, "BYE": 0, "PUA": 0, "BING": 0, "DIY": 0};
 
 /**
- * Main App Component
+ * UI 组件
  */
 const App = () => {
   const [screen, setScreen] = useState('home'); // 'home', 'quiz', 'result'
@@ -278,15 +286,22 @@ const App = () => {
 
   const result = useMemo(() => {
     if (screen !== 'result') return null;
-    let maxVal = -1;    
+    let maxVal = -1;
     let winners = [];
     Object.entries(scores).forEach(([type, val]) => {
-      if (val > maxVal) { maxVal = val; winners = [type]; }
-      else if (val === maxVal) { winners.push(type); }
+      if (val > maxVal) {
+        maxVal = val;
+        winners = [type];
+      } else if (val === maxVal) {
+        winners.push(type);
+      }
     });
     let finalType = "";
     for (let type of RARITY_ORDER) {
-      if (winners.includes(type)) { finalType = type; break; }
+      if (winners.includes(type)) {
+        finalType = type;
+        break;
+      }
     }
     const dimensions = DIMENSION_CONFIG.map(d => {
       const sum = d.types.reduce((acc, type) => acc + scores[type], 0);
@@ -351,13 +366,13 @@ const App = () => {
 
       {screen === 'result' && result && (
         <main className="max-w-md w-full flex-1 p-4 space-y-6 pb-12 animate-in fade-in zoom-in duration-500">
-          {/* Main Result Card */}
+          {/* 主卡片 */}
           <div className={`rounded-[2.5rem] p-6 text-white shadow-2xl relative overflow-hidden ${result.type.color}`}>
             <div className="relative z-10 flex flex-col items-center text-center">
               <p className="text-white/70 text-xs font-black tracking-[0.2em] uppercase mb-1 drop-shadow">你的人格类型是</p>
               <h1 className="text-5xl font-black italic tracking-tighter mb-4 drop-shadow-md">{result.type.name}</h1>
               
-              {/* Image Section */}
+              {/* 主题插画 */}
               <div className="w-full h-48 bg-black/10 rounded-3xl mb-4 flex items-center justify-center border border-white/20 shadow-inner overflow-hidden relative">
                  <img 
                     src={result.type.img} 
@@ -378,7 +393,7 @@ const App = () => {
             <Compass className="absolute -bottom-10 -right-10 w-40 h-40 opacity-10 rotate-12" />
           </div>
 
-          {/* Details Card */}
+          {/* 稀有度与解读 */}
           <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-stone-200">
              <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-full font-black text-[10px] border border-emerald-100">
@@ -399,7 +414,7 @@ const App = () => {
              </div>
           </div>
 
-          {/* Dimension Bars - Single Column */}
+          {/* 画像维度 */}
           <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-stone-200 space-y-6">
             <div className="flex items-center space-x-2 border-b-2 border-stone-50 pb-3">
               <Target className="w-5 h-5 text-emerald-600" />
@@ -427,7 +442,7 @@ const App = () => {
             <p className="text-[9px] text-stone-400 text-center italic tracking-wider">维度评分根据 16 类型原始分加权计算得出</p>
           </div>
 
-          {/* Actions */}
+          {/* 操作 */}
           <div className="flex flex-col space-y-3 px-2">
             <button onClick={startQuiz} className="bg-stone-900 text-white font-black py-5 rounded-[1.5rem] shadow-xl active:scale-95 transition-all flex items-center justify-center space-x-2 group">
               <RefreshCw className="w-5 h-5 group-active:rotate-180 transition-transform duration-500" />
@@ -453,3 +468,9 @@ const App = () => {
 };
 
 export default App;
+        // 最后加上这一行来启动应用：
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
