@@ -12,8 +12,36 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
         body { 
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
             -webkit-tap-highlight-color: transparent;
+        }
+        [id="root"]:empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #f5f5f4;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        [id="root"]:empty::before {
+            content: "";
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e7e5e4;
+            border-top-color: #059669;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        [id="root"]:empty::after {
+            content: "正在开启灵性维度...";
+            font-size: 14px;
+            color: #78716c;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -23,24 +51,248 @@
     <script type="text/babel">
         const { useState, useMemo } = React;
 
-        // ✅ 全部使用 GitHub 本地路径
         const TYPES_DATA = {
-          "404": { name: "查无此人", eng: "404", rarity: "未收录", color: "bg-gray-500", tag: "宇宙给你发了信号，你没开机", img: "./images/404.png", desc: "系统里没有你的编号。不是删了，是从来没录入过。" },
-          "NULL": { name: "隐士高人", eng: "NULL", rarity: "濒危物种", color: "bg-emerald-900", tag: "别人还在找答案，你已经忘了问题", img: "./images/NULL.png", desc: "测出这个结果的人极其罕见。" },
-          "CPU": { name: "脑子", eng: "CPU", rarity: "精密仪器", color: "bg-blue-600", tag: "冥想五分钟，复盘两小时", img: "./images/CPU.png", desc: "你这颗脑子是定制款。" },
-          "DISS": { name: "毒舌判官", eng: "DISS", rarity: "管制物品", color: "bg-red-700", tag: "灵性圈唯一真·嘴替", img: "./images/DISS.png", desc: "你这款有杀伤力。" },
-          "ATM": { name: "氪金大师", eng: "ATM", rarity: "硬通货", color: "bg-yellow-500", tag: "你的觉醒之路全是钞票", img: "./images/ATM.png", desc: "你是灵性经济体里的黄金储备。" },
-          "RED": { name: "网红", eng: "RED", rarity: "当季限定", color: "bg-rose-500", tag: "你的能量场有WiFi时最强", img: "./images/RED.png", desc: "你是时代特有产物。" },
-          "MAMA": { name: "老妈", eng: "MAMA", rarity: "非卖品", color: "bg-orange-400", tag: "情绪垃圾桶自动翻盖", img: "./images/MAMA.png", desc: "你提供的东西市面没有定价。" },
-          "EMO": { name: "黛玉", eng: "EMO", rarity: "易碎品", color: "bg-indigo-400", tag: "别人微风你台风", img: "./images/EMO.png", desc: "精密灵性接收器。" },
-          "UFO": { name: "天外来客", eng: "UFO", rarity: "星际来件", color: "bg-purple-600", tag: "你在地球还好吗？", img: "./images/UFO.png", desc: "出厂信息跟地球对不上。" },
-          "VIP": { name: "老灵通", eng: "VIP", rarity: "古董级", color: "bg-amber-800", tag: "灵性老登，开口讲当年", img: "./images/VIP.png", desc: "时间沉淀的产物。" },
-          "NPC": { name: "群演", eng: "NPC", rarity: "隐藏款", color: "bg-teal-500", tag: "误入灵性片场配合鼓掌", img: "./images/NPC.png", desc: "隐藏角色往往有反转。" },
-          "PHD": { name: "博士", eng: "PHD", rarity: "收藏版", color: "bg-cyan-700", tag: "学习无止境，报课无尽头", img: "./images/PHD.png", desc: "知识囤积到结晶。" },
-          "BYE": { name: "局外人", eng: "BYE", rarity: "已下架", color: "bg-stone-600", tag: "已毕业，别@我", img: "./images/BYE.png", desc: "主动下架的商品。" },
-          "PUA": { name: "教主", eng: "PUA", rarity: "危险品", color: "bg-violet-900", tag: "一呼百应，暗中操控", img: "./images/PUA.png", desc: "天生让人信服。" },
-          "BING": { name: "特种兵", eng: "BING", rarity: "联名款", color: "bg-lime-600", tag: "体验收集癖", img: "./images/BING.png", desc: "中西合璧。" },
-          "DIY": { name: "神农", eng: "DIY", rarity: "绝世孤品", color: "bg-green-700", tag: "灵性野生测评员", img: "./images/DIY.png", desc: "自己一刀一刻。" }
+          "404": {
+            name: "查无此人",
+            eng: "404",
+            rarity: "未收录",
+            color: "bg-gray-500",
+            tag: "宇宙给你发了信号，你没开机",
+            img: "./images/404.png",
+            desc: `系统里没有你的编号。不是删了，是从来没录入过。你在灵性分类法的有效射程之外，连"不属于任何类型"本身都不足以定义你。放心，这不是bug，是feature。
+
+你身边的人在讨论水逆、能量场、前世今生的时候，你的表情大概跟听火星天气预报差不多。不是抗拒，不是怀疑，是从根子上就没收到这个频道。别人说"一切都是最好的安排"，你说"午饭吃什么"。有人给你排八字你觉得是算术题，有人拉你做家排你以为是团建。
+
+你活在一个没有灵性词汇的世界里，日子照样过得有声有色。你不需要向宇宙许愿，因为你根本不知道宇宙在接单。有人觉得你麻木，有人羡慕你清净，但你不在乎他们怎么想，你甚至不知道他们在想这个。
+
+说句公道话，不在灵性世界里不代表离真相更远，有时候最接地气的那个人反而活得最完整。你现在能看到这段话，说明至少有人把这个测试链接塞给了你。看完也别急着翻白眼，万一呢？`
+          },
+          "NULL": {
+            name: "隐士高人",
+            eng: "NULL",
+            rarity: "濒危物种",
+            color: "bg-emerald-900",
+            tag: "别人还在找答案，你已经忘了问题",
+            img: "./images/NULL.png",
+            desc: `测出这个结果的人极其罕见。更反常的是，真正的NULL通常不会来做这种测试。所以你要么是真到了那个份上，要么是答题的时候太敷衍了。自己品。
+
+你不是不说，是说不说都一样。别人还在辩论灵性是真是假的时候，你已经坐在辩论场的天花板上看风景了。你经历过追寻、怀疑、笃信、放下的全套流程，易经翻烂过，催眠躺过，奇门排过，内观坐穿过，最后发现答案本来就在那儿，跟找不找没关系。
+
+你的朋友圈可能安静得像退了网，你的书架可能什么灵性书都有但全落了灰。不是没看过，是看完了。你现在的状态像极了吃饱了的人看别人抢自助餐：不是不理解，只是不饿了。
+
+但有一种微妙的陷阱你要小心，”什么都不必说”有时候也会变成另一种姿态。真正的高人不是永远沉默，是该开口时不装深沉。`
+          },
+          "CPU": {
+            name: "脑子",
+            eng: "CPU",
+            rarity: "精密仪器",
+            color: "bg-blue-600",
+            tag: "冥想五分钟，复盘两小时",
+            img: "./images/CPU.png",
+            desc: `你这颗脑子是定制款，出厂自带过载保护都拦不住的算力。灵性圈不缺感受型选手，缺的就是你这种拿着手术刀进冥想室的人。不是谁都能把玄学思考到冒烟的。
+
+你打坐的时候脑子里不是空白，是弹幕。别人做呼吸练习闭眼感受，你在分析呼吸频率跟放松程度之间的因果关系。你读过十本灵性书还做了思维导图，听一场颂钵音疗先去查那个频率对应哪个脉轮。别人学八字凭感觉断命，你非要用统计学跑一遍样本量才肯信。
+
+你的修行笔记比很多老师的课件还详细，你提的问题比老师的答案还多。你不是不信，你只是想先搞懂它的底层逻辑。紫微斗数你研究得比命理师还细，催眠原理你能从巴甫洛夫讲到埃里克森，但一上催眠椅你就开始观察自己”进没进去”，然后成功把自己分析清醒了。
+
+头脑是你的超能力，也是你的紧箍咒。它帮你理解世界，也拦着你进入世界。有些东西真的不是想明白的，是活明白的。下次冥想别复盘了，让脑子也放个假。`
+          },
+          "DISS": {
+            name: "毒舌判官",
+            eng: "DISS",
+            rarity: "管制物品",
+            color: "bg-red-700",
+            tag: "灵性圈唯一真·嘴替，人间清醒",
+            img: "./images/DISS.png",
+            desc: `你这款有杀伤力，不适合大规模流通。但每个生态系统都需要一把剪刀，专门负责修剪长歪的枝条。你不是人人都敢当的角色，光是那张嘴的维护成本就劝退了大部分人。
+
+你是灵性圈的质检员，一眼就能看穿谁是真修行、谁在演。别人转发心灵鸡汤的时候你在翻白眼，别人说”臣服于宇宙”的时候你在想”是不是又要卖课了”。街边算命的你敢当面拆台，朋友圈里转发锦鲤的你挨个私聊问”你认真的吗”。
+你讲的每句话都不好听，但回头想想好像也没讲错。
+
+你的毒舌不是恶意，是真话在一个不太习惯听真话的圈子里自然呈现出来的样子。大师收了天价看风水你发朋友圈吐槽，家排现场有人哭得撕心裂肺你内心在打问号。你守住了灵性世界里最稀缺的东西：诚实。
+
+但讲真，一直当评委也挺累的。你那么擅长看穿别人，有没有同样认真地看过自己？审判是清醒的副产品，可如果只剩审判，清醒本身就变成了另一堵墙。偶尔放下计分板，自己上场玩一次也行。`
+          },
+          "ATM": {
+            name: "氪金大师",
+            eng: "ATM",
+            rarity: "硬通货",
+            color: "bg-yellow-500",
+            tag: "你的觉醒之路，铺的全是钞票",
+            img: "./images/ATM.png",
+            desc: `你是灵性经济体里的黄金储备。市场冷了你在，市场热了你还在。别人的修行靠悟性，你的修行靠实力，而实力的一部分恰好可以用余额衡量。这个世界亏欠你一张VIP。
+
+你的灵性履历可以用账单来写。水晶买了一抽屉，颂钵请了三个尺寸，塔罗牌集齐了五个版本，灵气课从一阶上到大师阶，冥想App的年度会员从没断过。八字排盘找了三个师父对比结果，风水局请人布了两次还嫌不够，催眠工作坊挑的都是万元档。别人问你怎么入门的，你说不清楚，但你记得每一笔付款。
+
+你不是不真诚，恰恰相反，你每次掏钱的时候都是认真的。你相信好东西值得投资，灵性成长也不例外。问题是你慢慢习惯了用”买到了”代替”做到了”，课程囤了一堆没看完，工具买了一柜子没用熟，你的觉醒进度和你的消费记录之间差着一个银河系。
+
+花钱不是错，但花钱不等于修行。真正改变你的那个东西，大概率不在下一张订单里。下次付款之前问自己一句：上一个买的，我用了吗？`
+          },
+          "RED": {
+            name: "网红",
+            eng: "RED",
+            rarity: "当季限定",
+            color: "bg-rose-500",
+            tag: "你的能量场，有WiFi时最强",
+            img: "./images/RED.png",
+            desc: `你是这个时代特有的产物，往前十年没有你，往后十年你可能已经进化成别的形态了。你踩在算法和灵性的交叉点上，这个位置本身就是一种天赋，不是谁站都能站稳的。
+
+你做完一次冥想，第一反应不是感受，是构图。光线对不对，背景干不干净，这段感悟发出去能不能引起共鸣。你抽了一张塔罗牌先想怎么配文，排了一盘紫微先想怎么做成九宫格科普，做完一场家排擦着眼泪就打开了备忘录。你的灵性生活有一半是活给别人看的，另一半你自己也分不清是体验还是素材采集。
+
+你不是假，你是太熟练了。分享变成了本能，本能盖过了体验本身。你发的每一条都是真实感受，但真实感受在被包装、发布、等待点赞的过程中，已经悄悄变了味。你的能量场确实存在，只是它的信号强度跟手机信号高度同步。
+
+试一次不发。做完一件让你有感触的事，忍住，不拍，不写，不分享，让那个感受只属于你自己待一会儿。如果憋不住，至少你知道了问题在哪。`
+          },
+          "MAMA": {
+            name: "老妈",
+            eng: "MAMA",
+            rarity: "非卖品",
+            color: "bg-orange-400",
+            tag: "情绪垃圾桶，还是自动翻盖那种",
+            img: "./images/MAMA.png",
+            desc: `你没法被标价，因为你提供的东西在市面上根本没有对应的商品。你是灵性社群的隐性基础设施，所有人都在用，没有人付费。你的稀有不在于数量，在于无可替代。
+
+别人一皱眉你就开始扫描，别人一叹气你就自动进入待命状态。你是朋友圈里的情绪急诊室，24小时在线，不挂号不排队，来了就接。你做家排的时候永远是那个替别人站位置的代表，做催眠的时候下意识就把议题设成了”怎么帮身边的人”。你觉得这是天赋，是使命，是你比别人更能感知痛苦所以理应去承接痛苦。
+
+但你有没有注意到，你永远在替别人心疼，很少有人问你累不累。你习惯了当容器，习惯了消化别人装不下的东西，习惯了”我没事，你说”这五个字。你的灵性直觉是真的强，但你把它全用在了别人身上。心理咨询师都知道要做个案督导、保持自我觉察，你倒好，全靠一身蛮力硬扛。
+
+真正的慈悲不是有求必应，是知道什么时候该把盖子合上。你不是不能帮，是不能每次都帮到自己见底。下次有人往你这儿倒情绪的时候，先问自己一句：我现在装得下吗？`
+          },
+          "EMO": {
+            name: "黛玉",
+            eng: "EMO",
+            rarity: "易碎品",
+            color: "bg-indigo-400",
+            tag: "别人感受一阵微风，你接收了整个台风",
+            img: "./images/EMO.png",
+            desc: `你是灵性世界里最精密的接收器，灵敏度拉满，抗震等级偏低。这套配置不是谁都能驾驭的，大部分人的天线收不到你能收到的频段。你不是脆弱，你是精密到需要特殊对待。
+
+你走进一个房间就能感觉到气氛不对，别人还在寒暄你已经接收到了三种以上的情绪信号。你看个电影能哭三次，听首歌能想起整段人生，做一次家排能替五个人流泪，催眠还没正式开始光是引导语就让你鼻子发酸了。别人觉得”还好”的事情在你这里都是满格体验。
+
+你从小就被说”太敏感了”，说得多了你自己也信了，觉得这是缺点，是需要修的毛病。于是你开始学保护、学屏蔽、学”不要太在意”，但怎么学都像穿着雨衣站在瀑布底下，挡得了水挡不了那个冲击力。心理学管这个叫高敏感人格，命理师看你的盘大概也会说一句”这个人心太细”。
+
+但换个角度想，你这套天线是很多人练一辈子都练不出来的。你的问题不是感受太多，是没学会给感受分类。哪些是自己的，哪些是别人的，哪些值得深入，哪些接收完就该放手。敏感不是病，不会管理敏感才是。`
+          },
+          "UFO": {
+            name: "天外来客",
+            eng: "UFO",
+            rarity: "星际来件",
+            color: "bg-purple-600",
+            tag: "你在地球还好吗？",
+            img: "./images/UFO.png",
+            desc: `你的出厂信息跟地球数据库对不上，物流单号也查不到。你来路不明，但包装完好。每隔一段时间地球上就会签收几个你这样的包裹，拆开之后谁也不知道该放哪个货架。
+
+你从小就觉得自己跟周围的人不太一样，但又说不清哪里不一样。别人聊的话题你插不进去，你感兴趣的东西别人听不懂。你可能在某个深夜认真想过”我是不是投错了星球”，然后发现这个想法居然让你松了一口气。
+
+你活在人群里，但总有一层透明的隔膜。不是不合群，是你的频道天然就跟主流错开了半格。你在灵性世界里找到了一点归属感，因为这里至少允许你说”我觉得自己不属于这里”而不会被当成怪人。星际种子、使命、维度，这些词第一次听到的时候你没觉得荒谬，反而觉得被解释了。你也翻过易经、排过奇门，不是为了算事儿，是想看看这套古老的系统里有没有藏着你来这儿的线索。
+
+但这里有个温柔的提醒：觉得自己不属于地球，有时候也是一种逃避地球的方式。你确实不一样，这不是幻觉，但不一样不等于不需要落地。你来都来了，先把这一趟过好。想家可以，别忘了你脚底下也是家。`
+          },
+          "VIP": {
+            name: "老灵通",
+            eng: "VIP",
+            rarity: "古董级",
+            color: "bg-amber-800",
+            tag: "灵性老登，开口先讲当年",
+            img: "./images/VIP.png",
+            desc: `你是时间沉淀出来的产物，市面上买不到，课堂上学不来。你这个型号早就停产了，现在每少一个就真少一个。你的稀有不靠运气，靠活得久，靠没有在任何一次浪潮里被洗掉。
+
+你入圈的时候，现在很多流行的概念还没被发明出来。你可能经历过八九十年代的气功热，见过初代大师，赶上过早期的工作坊，手里可能还有几本绝版书和手抄的术数笔记。你聊灵性的时候习惯性地从”我当年”开始，不是炫耀，是库存太多了，随便开口就是陈年往事。
+
+你见过太多人来了又走，见过太多风口起了又塌，从气功到灵修到心理学再到身心灵，你把几波浪潮全冲过了。你对新东西本能地保持距离，不是封闭，是被坑出了免疫力。新人跟你请教的时候你愿意讲，但讲着讲着总忍不住叹一句”现在的人啊”，对方脸上那个表情你也看到了，但你觉得自己说的是事实。
+
+经验是你最厚的家底，也是最重的行李。你确实走得早看得多，但灵性这条路没有年资制度，不是入行早就自动段位高。偶尔放下前辈的身份，用新手的眼睛看一次，你可能会发现这条路还有你没走过的岔口。`
+          },
+          "NPC": {
+            name: "群演",
+            eng: "NPC",
+            rarity: "隐藏款",
+            color: "bg-teal-500",
+            tag: "误入灵性片场，全程配合鼓掌",
+            img: "./images/NPC.png",
+            desc: `你看起来最不起眼，但游戏设计师都知道，隐藏角色往往有最大的剧情反转潜力。你现在的低存在感不是天花板，是伪装。谁也不知道你什么时候突然觉醒，包括你自己。
+
+你也不知道自己怎么就进了灵性圈。可能是朋友拉的，可能是对象带的，可能是某次随手点开了一篇文章然后莫名其妙就混进来了。你没有特别强的信仰，也没有特别大的质疑，大家做什么你就跟着做，氛围到了你也闭眼，音乐起了你也流泪。催眠工作坊你睡着了也没人发现，家排站位置的时候你演得比真的还像。
+
+你的存在感不高，但出勤率很稳。每次活动你都在，每次合影你都有，但如果有人问你”你觉得怎么样”，你的回答大概率是”还行吧””挺好的”。你不是在敷衍，是真的没有更具体的感受，或者有，但你没习惯去抓它。
+
+群演不丢人，很多主角都是从群演干起来的。但你得问自己一个问题：你是真的在体验，还是只是在到场？如果有一天没人叫你了，你还会自己来吗？答案如果是不会，那你需要的可能不是灵性，是搞清楚自己到底想要什么。`
+          },
+          "PHD": {
+            name: "博士",
+            eng: "PHD",
+            rarity: "收藏版",
+            color: "bg-cyan-700",
+            tag: "学习无止境，报课无尽头",
+            img: "./images/PHD.png",
+            desc: `你是知识囤积到了一定密度之后自然结晶出来的物种。你的脑子里装着一座灵性图书馆，分类清晰，检索方便，唯一的问题是管理员从来不下班，也从来不出门。
+
+你的课程证书可以贴满一面墙，你的学习笔记可以出一套丛书。从脉轮到占星，从塔罗到人类图，从八字到紫微斗数，从催眠到家排到NLP，你每一个体系都学过，每一个领域都考过证。中西方的系统你全打通了，山医命相卜至少涉猎了三门。你的收藏夹里永远存着下一门要报的课，你的日历上永远排着下一场要上的工作坊。
+
+你是灵性圈最好的学生，认真、勤奋、永远觉得自己还不够。问题也出在这个”不够”上。你用不停地学习来填一个无底的洞，每结束一门课你安心三天，然后那个熟悉的焦虑又回来了：我是不是还差点什么？于是你打开报名链接，开始下一轮。
+
+学习本身没问题，但学习上瘾是另一回事。知识是地图，不是目的地。你的地图已经够多了，多到可以开一家灵性图书馆。现在缺的不是下一张地图，是出发。挑一样你学过的东西，真的去用，去活，去犯错。毕业不靠学分，靠上路。`
+          },
+          "BYE": {
+            name: "局外人",
+            eng: "BYE",
+            rarity: "已下架",
+            color: "bg-stone-600",
+            tag: "已毕业，别@我",
+            img: "./images/BYE.png",
+            desc: `你是灵性货架上被主动撤回的商品，不是质量问题，是你自己决定不卖了。能干净利落走掉的人从来不多，大部分人要么走不掉，要么走了又回来。你那个背影，干脆得让人有点羡慕。
+
+你曾经也是圈里的活跃分子，冥想打卡、能量清理、读书分享，一样没落下。八字排过，风水调过，催眠躺过，家排哭过，该试的你都试了一轮。但某一天你突然觉得够了，不是失望，不是幻灭，就是一种很平静的”到这儿了”。你没有跟任何人告别，只是慢慢不出现了，群消息不回了，活动不报了，朋友圈关于灵性的内容悄悄归零。
+
+你现在过得挺好，该上班上班，该吃饭吃饭，偶尔想起那段日子觉得也不是白费，但确实不想再回去了。有人说你退转了，有人说你放弃了，你听到了也懒得解释。你心里清楚，你没有放弃，你只是把从那里拿到的东西装进了日常生活，然后把入口关上了。
+
+唯一值得留意的是，”毕业”和”逃跑”有时候长得很像。如果你离开是因为真的完成了，那恭喜你，轻装上路。但如果你心里还有一小块地方偶尔会被触动，别太快把门焊死。毕业证不怕复查，真走过的路不会因为回头看一眼就作废。`
+          },
+          "PUA": {
+            name: "教主",
+            eng: "PUA",
+            rarity: "危险品",
+            color: "bg-violet-900",
+            tag: "一呼百应，暗中操控",
+            img: "./images/PUA.png",
+            desc: `运输需要特殊许可，使用需要安全距离。你的数量不多，但影响半径极大，一个就能辐射一整个社群。如果你测出了这个结果还愿意往下看，说明事情没到最坏的地步。
+
+你天生有一种让人信服的能力。你说话的时候别人会安静下来，你给建议的时候别人会照做，你在场的时候整个场域都会不自觉地围着你转。你可能自己都没意识到这一点，也可能你早就意识到了，并且很享受。
+
+你对人心的理解比大多数人深，你知道什么话在什么时候说最有效，你懂得用关怀建立依赖，用肯定制造忠诚。你学过的心理学和催眠技术让你拿捏人心更加精准，你甚至能在家排场域里不动声色地引导整个系统的走向。你做这些的时候未必带着恶意，甚至你真心觉得自己是在帮他们。但帮助和控制之间的那条线，你踩得太模糊了。
+
+影响力是中性的，往哪个方向用才是关键。你如果真的有带人的能力，就更应该把人带到他们自己的力量面前，而不是带到你面前。最简单的检验标准：跟着你的人，是越来越独立了，还是越来越离不开你？答案如果让你不太舒服，那就对了，不舒服才是清醒的开始。`
+          },
+          "BING": {
+            name: "特种兵",
+            eng: "BING",
+            rarity: "联名款",
+            color: "bg-lime-600",
+            tag: "体验收集癖，灵性孤独星球作者",
+            img: "./images/BING.png",
+            desc: `你是各大灵性流派的跨界联名产物，中西合璧，古今通吃，履历表读起来像一本护照。不是谁都有这个体力和预算，光是你的行程表就能劝退百分之九十的人。
+
+你的灵性履历读起来像一本探险日志。禅修营去过四个国家，死藤水仪式参加过两次，内观十日坐过，苏菲旋转跳过，火供做过，冰浴泡过。武当山问过道，龙虎山学过符，找民间高人批过命，跟着老先生排过奇门。别人还在纠结要不要迈出第一步，你已经在第三十七站打卡了。
+
+你不挑食，什么体系都愿意试，什么流派都能聊两句。你的行李箱里可能同时装着转经筒和塔罗牌，手机相册里存着全世界各种圣地的自拍。你活得像一本灵性界的Lonely Planet，走到哪儿都能现场出一篇体验报告。
+
+但体验多不等于消化好。你跑得那么快，有没有给自己留过时间坐下来把吃进去的东西真正吸收？如果每一站都是浅尝辄止，那三十七站和一站没有本质区别。试试在某一个地方停久一点，不是打卡，是扎根。深度这种东西，赶路是赶不出来的。`
+          },
+          "DIY": {
+            name: "神农",
+            eng: "DIY",
+            rarity: "绝世孤品",
+            color: "bg-green-700",
+            tag: "灵性野生测评员，亲身试毒孤勇者",
+            img: "./images/DIY.png",
+            desc: `没有模具，没有流水线，你是自己一刀一刀刻出来的。市面上找不到第二个跟你一模一样的，因为你的配方根本没有公开过。你是灵性圈的独行侠，连这个测试大概率都是自己翻出来的。
+
+你不跟大部队走，你自己蹚。别人推荐的你不一定感兴趣，没人听过的你反而第一个冲上去。你试过各种冷门疗法，研究过各种小众体系，从民间失传的古法到某个山里道士的手抄本，从没人用的冷门术数到心理学期刊里的实验性疗法，你的浏览器收藏夹像一座地下图书馆，全是你自己挖出来的宝贝，或者坑。
+
+你对灵性世界的态度像一个野生科学家：不听广告，只看疗效，而且疗效必须拿自己当实验对象。你踩过的雷比大多数人都多，但你不后悔，因为每一个雷都让你更清楚什么是真什么是假。你身上有一种野生的勇气，也有一种野生的倔强。
+
+但野生不等于不需要保护。你的身体和精神都是有限度的，不是所有东西都值得亲自试一遍才能下结论。有些前人踩过的坑，看看就行，不必非得自己跳一次才算数。勇敢值得尊重，但最高级的勇敢是知道什么时候该停下来。`
+          }
         };
 
         const DIMENSION_CONFIG = [
@@ -57,17 +309,25 @@
         ];
 
         const QUESTIONS = [
-          { q: "你刷到一篇「21天冥想改变人生」的文章，第一反应？", options: [
-            { t: "划过去了。这种内容看多了，早就没感觉了", scores: { "404":1,"NULL":1 } },
-            { t: "有对照组吗？样本量多大？", scores: { "CPU":1,"DISS":1 } },
-            { t: "已报名！顺便下单了同款冥想垫和精油", scores: { "ATM":1 } },
-            { t: "转发三个朋友：姐妹们，一起来！", scores: { "RED":1,"MAMA":1 } },
-            { t: "我试过，第三天就忘了这件事的存在", scores: { "EMO":1 } },
-            { t: "21天也叫修行？我已经做了三年了", scores: { "VIP":1 } }
-          ]},
+          { q: "你刷到一篇「21天冥想改变人生」的文章，第一反应？", options: [{ t: "划过去了。这种内容看多了，早就没感觉了", scores: { "404": 1, "NULL": 1 } }, { t: "有对照组吗？样本量多大？", scores: { "CPU": 1, "DISS": 1 } }, { t: "已报名！顺便下单了同款冥想垫和精油", scores: { "ATM": 1 } }, { t: "转发三个朋友：姐妹们，一起来！", scores: { "RED": 1, "MAMA": 1 } }, { t: "我试过，第三天就忘了这件事的存在", scores: { "EMO": 1 } }, { t: "21天也叫修行？我已经做了三年了", scores: { "VIP": 1 } }] },
+          { q: "聚会上有人突然开始聊'灵魂转世''宇宙能量'，你？", options: [{ t: "有意思，但我需要 more evidence", scores: { "404": 1, "CPU": 1 } }, { t: "我上辈子可能是只猫吧（继续吃东西）", scores: { "NULL": 1 } }, { t: "终于有人聊这个了！你知道吗我……", scores: { "UFO": 1, "VIP": 1 } }, { t: "微笑点头，心想：这桌人可真行", scores: { "DISS": 1, "BYE": 1 } }, { t: "开始疯狂分享共鸣，仿佛找到组织", scores: { "NPC": 1, "PHD": 1 } }, { t: "悄悄录了一段，回头发社媒", scores: { "RED": 1 } }] },
+          { q: "好朋友深夜发消息说最近很迷茫、很难受，你会？", options: [{ t: "发了一堆爱心：'宝贝一切都会好的✨'", scores: { "NPC": 1 } }, { t: "打了一大段分析，从原生家庭聊到性格类型", scores: { "CPU": 1, "MAMA": 1 } }, { t: "这是你的成长课题，我陪着你但没法替你走", scores: { "BYE": 1 } }, { t: "直接打电话：'出来，我请你吃饭，别想虚的'", scores: { "404": 1, "DISS": 1 } }, { t: "看了很久，最后回一个「嗯，我在」", scores: { "NULL": 1, "EMO": 1 } }, { t: "推荐了三个老师和五本书", scores: { "PHD": 1, "ATM": 1 } }] },
+          { q: "如果生活是一场修行，你目前的方式最接近哪种？", options: [{ t: "看书、听播客、看视频——理论储备惊人", scores: { "PHD": 1, "CPU": 1 } }, { t: "靠身体——运动、瑜伽、跳舞、散步", scores: { "BING": 1, "DIY": 1 } }, { t: "靠消费——好的工具是好的开始嘛", scores: { "ATM": 1 } }, { t: "靠社交——和'同频'的人在一起", scores: { "RED": 1, "NPC": 1 } }, { t: "靠发呆——我觉得什么都不做也是修行", scores: { "NULL": 1, "BYE": 1 } }, { t: "不知道在修什么，但确实活得挺累的", scores: { "EMO": 1 } }] },
+          { q: "有人在你面前大谈'高维意识''灵魂使命'，你的内心OS？", options: [{ t: "你说的每个字我都认识，但连在一起就...", scores: { "404": 1 } }, { t: "有意思，但这套逻辑能自洽吗？让我想想", scores: { "DISS": 1, "CPU": 1 } }, { t: "天哪我也有这种感觉！！终于有人懂了！", scores: { "UFO": 1, "NPC": 1 } }, { t: "对对对（掏出小本本开始记）", scores: { "PHD": 1 } }, { t: "我以前也这么想，但现在不太确定了", scores: { "EMO": 1 } }, { t: "嗯嗯（这些话以前也说过，现在觉得无所谓）", scores: { "NULL": 1 } }] },
+          { q: "关于'花钱学习/提升自己'这件事，你的态度？", options: [{ t: "该花花，投资自己不能省", scores: { "ATM": 1, "BING": 1 } }, { t: "免费资源够学一辈子了，花什么钱", scores: { "DISS": 1, "404": 1 } }, { t: "花过不少，有的值，有的……咱不提了", scores: { "EMO": 1, "PHD": 1 } }, { t: "学完要输出呀！我一般会发笔记分享", scores: { "RED": 1, "MAMA": 1 } }, { t: "其实我已经在教别人了", scores: { "VIP": 1, "PUA": 1 } }, { t: "以前花了不少，后来发现最有用的不是买来的", scores: { "NULL": 1 } }] },
+          { q: "有人'善意提醒'你最近状态不太对，你？", options: [{ t: "谢谢关心，我去查查怎么调整", scores: { "PHD": 1, "ATM": 1 } }, { t: "你谁啊？凭什么定义我的状态？", scores: { "DISS": 1 } }, { t: "……可能吧（默默开始焦虑三天）", scores: { "EMO": 1 } }, { t: "嗯好的~（该干嘛干嘛，已经忘了）", scores: { "404": 1 } }, { t: "不可能，我每天都在做清理/练习", scores: { "VIP": 1, "UFO": 1 } }, { t: "等等，你自己状态好吗？来我先帮你看看", scores: { "MAMA": 1, "PUA": 1 } }] },
+          { q: "你发了一条关于个人成长/感悟的内容，最希望得到什么回应？", options: [{ t: "我不发这种东西", scores: { "404": 1 } }, { t: "很多人点赞转发（数据好看最重要）", scores: { "RED": 1 } }, { t: "有一个人认真说'这正是我需要的'", scores: { "NPC": 1, "MAMA": 1 } }, { t: "有人提出不同看法，来一场有质量的讨论", scores: { "CPU": 1, "DISS": 1 } }, { t: "发完就后悔了，过一小时偷偷删掉", scores: { "EMO": 1 } }, { t: "我只分享干货和资源链接，不发感悟", scores: { "PHD": 1 } }] },
+          { q: "你的理想周末更接近？", options: [{ t: "关机消失，一个人待着，谁也别找我", scores: { "NULL": 1 } }, { t: "参加一个新的工作坊/课程/体验活动", scores: { "PHD": 1, "ATM": 1 } }, { t: "户外运动、瑜伽、跳舞——让身体说话", scores: { "DIY": 1, "BING": 1 } }, { t: "约几个朋友，聊聊天顺便帮对方理理思路", scores: { "MAMA": 1, "NPC": 1 } }, { t: "整理最近看的内容，输出点什么", scores: { "CPU": 1, "RED": 1 } }, { t: "没有理想周末，我现在连周中都没搞明白", scores: { "EMO": 1, "BYE": 1 } }] },
+          { q: "说到底，'灵性'或'自我探索'对你来说是什么？", options: [{ t: "一套工具，好用就拿来，不好用就放下", scores: { "DIY": 1, "BING": 1, "404": 1 } }, { t: "一种需要严肃对待的知识体系", scores: { "CPU": 1, "PHD": 1 } }, { t: "说不清楚，但我就是被吸引，停不下来", scores: { "EMO": 1, "UFO": 1 } }, { t: "一种生活方式，我已经在里面很久了", scores: { "VIP": 1, "NPC": 1 } }, { t: "曾经是生活的全部，现在嘛......就那么回事", scores: { "NULL": 1, "BYE": 1 } }, { t: "一个值得观察的社会现象", scores: { "DISS": 1, "RED": 1 } }] },
+          { q: "你手机里最可能存在的app组合是？", options: [{ t: "外卖+视频+游戏", scores: { "404": 1 } }, { t: "冥想+塔罗+八字排盘+星座档案", scores: { "UFO": 1 } }, { t: "小红书/知乎——搜'冥想有用吗'", scores: { "PHD": 1, "EMO": 1 } }, { t: "播客+Notion+飞书", scores: { "CPU": 1, "DIY": 1 } }, { t: "微信群20个，每个都和'成长'有关", scores: { "RED": 1, "NPC": 1 } }, { t: "最近在清理app，觉得少即是多", scores: { "BYE": 1, "NULL": 1 } }] },
+          { q: "如果可以拥有一种超能力，你选？", options: [{ t: "读心术——知道别人在想什么多好", scores: { "MAMA": 1, "EMO": 1 } }, { t: "时间暂停——终于可以把待看清单消灭了", scores: { "PHD": 1, "CPU": 1 } }, { t: "瞬移——去所有想去的能量场/圣地打卡", scores: { "BING": 1 } }, { t: "无限说服力——让所有人都能理解我的想法", scores: { "PUA": 1, "RED": 1 } }, { t: "隐身——安静待着不被打扰就好", scores: { "NULL": 1, "BYE": 1 } }, { t: "不需要，当普通人挺好的", scores: { "404": 1, "DISS": 1 } }] },
+          { q: "你对'每个人都有自己的功课/课题'这句话的看法？", options: [{ t: "这不就是'活该'的灵性版吗？", scores: { "DISS": 1, "404": 1 } }, { t: "有道理，但不能用来绑架别人", scores: { "CPU": 1, "BYE": 1 } }, { t: "深有体会，我正在经历自己的课题", scores: { "EMO": 1, "UFO": 1 } }, { t: "是的，所以我在帮别人认识他们的课题", scores: { "PUA": 1, "MAMA": 1 } }, { t: "听过很多遍了，现在无感", scores: { "NPC": 1, "NULL": 1 } }, { t: "嗯嗯记下来了（掏笔记本）", scores: { "PHD": 1 } }] },
+          { q: "朋友圈里突然流行一种新的身心灵方法，你？", options: [{ t: "先观望，看看有没有人翻车", scores: { "DISS": 1, "CPU": 1 } }, { t: "立刻搜索全网评价+原理解析", scores: { "PHD": 1 } }, { t: "已经报名了，钱已经花的", scores: { "ATM": 1, "BING": 1 } }, { t: "写了一篇'深度体验报告'发出来", scores: { "RED": 1, "VIP": 1 } }, { t: "朋友圈？我好久没刷了", scores: { "NULL": 1, "BYE": 1 } }, { t: "约朋友一起去试，顺便照顾大家", scores: { "MAMA": 1, "NPC": 1 } }] },
+          { q: "有人说'你变了'，你的反应？", options: [{ t: "'谢谢，我确实在成长'", scores: { "DIY": 1 } }, { t: "'也许吧，变不变的，顺其自然就好'", scores: { "NULL": 1, "404": 1 } }, { t: "'你是不是不喜欢现在的我？'", scores: { "EMO": 1 } }, { t: "'变是正常的，不变才有问题'", scores: { "PUA": 1 } }, { t: "'嗯，要不要聊聊？你最近还好吗？'", scores: { "MAMA": 1, "NPC": 1 } }, { t: "'是不是因为我最近分享太多了……'", scores: { "RED": 1, "DISS": 1 } }] },
+          { q: "如果要给你的'灵性之旅'写一句墓志铭，你选？", options: [{ t: "别立碑了，多此一举", scores: { "404": 1, "NULL": 1 } }, { t: "TA买了所有的票，但大部分演出都没去", scores: { "PHD": 1, "ATM": 1 } }, { t: "TA哭过、笑过、信过、怀疑过，然后继续走了", scores: { "EMO": 1, "BYE": 1 } }, { t: "TA不信任何主义，但尊重所有体验", scores: { "DISS": 1, "CPU": 1 } }, { t: "TA帮过很多人，希望也帮到了自己", scores: { "MAMA": 1, "DIY": 1 } }, { t: "请扫码关注TA的公众号获取更多内容", scores: { "RED": 1, "PUA": 1, "VIP": 1 } }] }
         ];
 
-        const RARITY_ORDER = ["BING","DIY","UFO","PUA","VIP","ATM","BYE","MAMA","NPC","NULL","EMO","PHD","404","CPU","DISS","RED"];
+        const RARITY_ORDER = ["BING", "DIY", "UFO", "PUA", "VIP", "ATM", "BYE", "MAMA", "NPC", "NULL", "EMO", "PHD", "404", "CPU", "DISS", "RED"];
         const INITIAL_SCORES = {"404":0,"NULL":0,"CPU":0,"DISS":0,"ATM":0,"RED":0,"MAMA":0,"EMO":0,"UFO":0,"VIP":0,"NPC":0,"PHD":0,"BYE":0,"PUA":0,"BING":0,"DIY":0};
 
         const App = () => {
@@ -75,31 +335,51 @@
           const [currentStep, setCurrentStep] = useState(0);
           const [scores, setScores] = useState(INITIAL_SCORES);
 
+          const lib = window.lucideReact || {};
+          const Compass = lib.Compass || (() => null);
+          const ChevronRight = lib.ChevronRight || (() => null);
+          const RefreshCw = lib.RefreshCw || (() => null);
+          const Target = lib.Target || (() => null);
+          const Zap = lib.Zap || (() => null);
+          const Share2 = lib.Share2 || (() => null);
+          const Award = lib.Award || (() => null);
+          const Info = lib.Info || (() => null);
+
           const startQuiz = () => {
             setScores(INITIAL_SCORES);
             setCurrentStep(0);
             setScreen('quiz');
+            window.scrollTo(0, 0);
           };
 
           const handleOption = (optionScores) => {
             const nextScores = { ...scores };
-            Object.keys(optionScores).forEach(key => nextScores[key] += optionScores[key]);
+            Object.keys(optionScores).forEach(key => {
+              nextScores[key] += optionScores[key];
+            });
             setScores(nextScores);
+
             if (currentStep < QUESTIONS.length - 1) {
               setCurrentStep(currentStep + 1);
+              window.scrollTo(0, 0);
             } else {
               setScreen('result');
+              window.scrollTo(0, 0);
             }
           };
 
           const result = useMemo(() => {
             if (screen !== 'result') return null;
-            let maxVal = -1, winners = [];
+            let maxVal = -1;
+            let winners = [];
             Object.entries(scores).forEach(([type, val]) => {
               if (val > maxVal) { maxVal = val; winners = [type]; }
-              else if (val === maxVal) winners.push(type);
+              else if (val === maxVal) { winners.push(type); }
             });
-            let finalType = RARITY_ORDER.find(t => winners.includes(t));
+            let finalType = "";
+            for (let type of RARITY_ORDER) {
+              if (winners.includes(type)) { finalType = type; break; }
+            }
             const dimensions = DIMENSION_CONFIG.map(d => {
               const sum = d.types.reduce((acc, type) => acc + scores[type], 0);
               return { ...d, value: Math.round(Math.min(100, (sum / 7) * 100)) };
@@ -108,56 +388,98 @@
           }, [screen, scores]);
 
           return (
-            <div className="min-h-screen bg-stone-50 flex flex-col items-center">
+            <div className="min-h-screen bg-stone-50 text-stone-900 selection:bg-emerald-100 flex flex-col items-center">
+              <div className="h-4 bg-emerald-600 w-full sticky top-0 z-50"></div>
+
               {screen === 'home' && (
-                <main className="max-w-md w-full p-8 flex flex-col items-center justify-center h-screen space-y-10">
-                  <h1 className="text-6xl font-black italic">NBTI</h1>
-                  <p className="text-emerald-700 font-bold text-lg">测你有多 NB</p>
-                  <button onClick={startQuiz} className="bg-emerald-600 text-white px-10 py-4 rounded-xl font-bold w-full">开始测试</button>
+                <main className="max-w-md w-full flex-1 flex flex-col items-center justify-center p-8 space-y-12 transition-all duration-700">
+                  <div className="text-center">
+                    <h1 className="text-7xl font-black tracking-tighter text-stone-900 italic">NBTI</h1>
+                    <p className="text-xl font-bold text-emerald-700 mt-2">测你有多 NB。</p>
+                  </div>
+                  <div className="bg-white p-6 rounded-3xl shadow-xl border border-stone-100 text-center space-y-4">
+                    <p className="text-stone-600 leading-relaxed italic">"SBTI太潮，MBTI太老，NBTI刚刚好。<br />来测你的灵性人格。"</p>
+                    <div className="flex justify-center space-x-2 py-2">
+                      <span className="bg-stone-100 px-3 py-1 rounded-full text-xs text-stone-400 font-bold">16 题</span>
+                      <span className="bg-stone-100 px-3 py-1 rounded-full text-xs text-stone-400 font-bold">16 人格</span>
+                      <span className="bg-stone-100 px-3 py-1 rounded-full text-xs text-stone-400 font-bold">3 分钟</span>
+                    </div>
+                  </div>
+                  
+                  <div className="w-full flex flex-col items-center space-y-8">
+                    <button onClick={startQuiz} className="w-full max-w-xs bg-emerald-600 hover:bg-emerald-700 text-white font-black py-5 rounded-2xl shadow-lg transition-all active:scale-95 flex items-center justify-center space-x-2 group">
+                      <span>开始测试</span>
+                      <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                    <p className="text-[10px] text-stone-400 font-black tracking-[0.3em] uppercase opacity-60">New Being Type Indicator © 2026</p>
+                  </div>
                 </main>
               )}
 
               {screen === 'quiz' && (
-                <main className="max-w-md w-full p-6 space-y-6">
-                  <div className="text-sm font-bold text-stone-400">第 {currentStep + 1} / 16 题</div>
-                  <h2 className="text-xl font-bold">{QUESTIONS[currentStep].q}</h2>
-                  <div className="grid gap-3">
-                    {QUESTIONS[currentStep].options.map((opt, idx) => (
-                      <button key={idx} onClick={() => handleOption(opt.scores)}
-                        className="bg-white p-4 rounded-xl text-left border border-stone-100 hover:border-emerald-400"
-                      >
-                        {opt.t}
-                      </button>
-                    ))}
+                <main className="max-w-md w-full flex-1 flex flex-col p-6 transition-all duration-300">
+                  <div className="space-y-2 mb-8">
+                    <div className="flex justify-between items-end">
+                      <span className="text-stone-400 text-sm font-bold tracking-widest uppercase">Q {currentStep + 1} / 16</span>
+                      <span className="text-emerald-600 text-xs font-black">{Math.round(((currentStep + 1)/16)*100)}%</span>
+                    </div>
+                    <div className="h-2 w-full bg-stone-200 rounded-full overflow-hidden shadow-inner">
+                      <div className="h-full bg-emerald-600 transition-all duration-300" style={{ width: `${((currentStep + 1) / 16) * 100}%` }}></div>
+                    </div>
+                  </div>
+                  <div className="flex-1 space-y-8">
+                    <h2 className="text-2xl font-black leading-tight text-stone-800 tracking-tight">{QUESTIONS[currentStep].q}</h2>
+                    <div className="grid gap-3">
+                      {QUESTIONS[currentStep].options.map((opt, idx) => (
+                        <button 
+                          key={idx} 
+                          onClick={() => handleOption(opt.scores)}
+                          className="w-full text-left p-4 bg-white border border-transparent hover:border-emerald-500 rounded-2xl shadow-sm transition-all flex items-start space-x-3"
+                        >
+                          <span className="flex-shrink-0 w-7 h-7 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center font-black text-xs">
+                            {String.fromCharCode(65 + idx)}
+                          </span>
+                          <span className="text-stone-700 font-bold pt-0.5 leading-snug">
+                            {opt.t}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </main>
               )}
 
               {screen === 'result' && result && (
-                <main className="max-w-md w-full p-4 space-y-6">
-                  <div className={`rounded-3xl p-6 text-white ${result.type.color}`}>
-                    <h1 className="text-3xl font-bold">{result.type.name}</h1>
-                    <img
-                      src={result.type.img}
-                      alt={result.type.name}
-                      className="w-full h-48 object-contain my-4"
-                    />
-                    <p className="text-white/90">{result.type.tag}</p>
+                <main className="max-w-md w-full flex-1 p-4 space-y-6 pb-12 transition-all duration-500">
+                  <div className={`rounded-[2.5rem] p-6 text-white shadow-2xl relative overflow-hidden ${result.type.color}`}>
+                    <div className="relative z-10 flex flex-col items-center text-center">
+                      <p className="text-white/70 text-xs font-black tracking-[0.2em] uppercase mb-1 drop-shadow">你的人格类型是</p>
+                      <h1 className="text-5xl font-black italic tracking-tighter mb-4 drop-shadow-md">{result.type.name}</h1>
+                      
+                      <div className="w-full h-48 bg-black/10 rounded-3xl mb-4 flex items-center justify-center border border-white/20 shadow-inner overflow-hidden relative">
+                         <img 
+                            src={result.type.img} 
+                            alt={result.type.name}
+                            className="w-full h-full object-contain p-2"
+                         />
+                      </div>
+
+                      <div className="bg-white/20 backdrop-blur-md px-4 py-2 rounded-2xl text-sm font-black border border-white/30 shadow-sm">
+                        「{result.type.tag}」
+                      </div>
+                    </div>
+                    <Compass className="absolute -bottom-10 -right-10 w-40 h-40 opacity-10 rotate-12" />
                   </div>
 
-                  <div className="bg-white p-6 rounded-3xl">
-                    <h3 className="font-bold text-lg mb-3">人格解读</h3>
-                    <p className="text-stone-600">{result.type.desc}</p>
-                  </div>
-
-                  <button onClick={startQuiz} className="bg-stone-800 text-white py-4 rounded-xl w-full font-bold">重新测试</button>
-                </main>
-              )}
-            </div>
-          );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
-</body>
-</html>
+                  <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-stone-200">
+                     <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center space-x-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-full font-black text-[10px] border border-emerald-100">
+                           <Award className="w-3 h-3" />
+                           <span>稀有度：{result.type.rarity}</span>
+                        </div>
+                        <span className="text-stone-300 text-[10px] font-black tracking-widest uppercase">NBTI-V2.50</span>
+                     </div>
+                     
+                     <div className="space-y-6">
+                        <div className="flex items-center space-x-2 border-b-2 border-stone-50 pb-3">
+                          <Zap className="w-5 h-5 text-amber
