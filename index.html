@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NBTI 灵性人格测试</title>
-    <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 修复：使用 cdnjs 稳定 CDN，不会被 Pages 拦截 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.5/babel.min.js"></script>
@@ -111,6 +109,7 @@
           const [screen, setScreen] = useState('home'); 
           const [currentStep, setCurrentStep] = useState(0);
           const [scores, setScores] = useState(INITIAL_SCORES);
+          const [selectedIndex, setSelectedIndex] = useState(null); // 修复1：记录选中项
 
           const lib = window.lucideReact || {};
           const Compass = lib.Compass || (() => null);
@@ -126,24 +125,31 @@
           const startQuiz = () => {
             setScores(INITIAL_SCORES);
             setCurrentStep(0);
+            setSelectedIndex(null); // 重置选中
             setScreen('quiz');
             window.scrollTo(0, 0);
           };
 
-          const handleOption = (optionScores) => {
+          const handleOption = (optionScores, index) => {
+            setSelectedIndex(index); // 记录当前选中
+            
             const nextScores = { ...scores };
             Object.keys(optionScores).forEach(key => {
               nextScores[key] += optionScores[key];
             });
             setScores(nextScores);
 
-            if (currentStep < QUESTIONS.length - 1) {
-              setCurrentStep(currentStep + 1);
-              window.scrollTo(0, 0);
-            } else {
-              setScreen('result');
-              window.scrollTo(0, 0);
-            }
+            // 延迟切换，让用户看到选中效果
+            setTimeout(() => {
+              if (currentStep < QUESTIONS.length - 1) {
+                setCurrentStep(currentStep + 1);
+                setSelectedIndex(null); // 切换下一题 → 清空选中
+                window.scrollTo(0, 0);
+              } else {
+                setScreen('result');
+                window.scrollTo(0, 0);
+              }
+            }, 200);
           };
 
           const result = useMemo(() => {
@@ -209,9 +215,28 @@
                     <h2 className="text-2xl font-black leading-tight text-stone-800 tracking-tight">{QUESTIONS[currentStep].q}</h2>
                     <div className="grid gap-3">
                       {QUESTIONS[currentStep].options.map((opt, idx) => (
-                        <button key={idx} onClick={() => handleOption(opt.scores)} className="w-full text-left p-4 bg-white border-2 border-transparent hover:border-emerald-500 rounded-2xl shadow-sm transition-all active:bg-emerald-50 flex items-start space-x-3 group">
-                          <span className="flex-shrink-0 w-7 h-7 rounded-full bg-stone-100 text-stone-400 group-hover:bg-emerald-100 group-hover:text-emerald-600 flex items-center justify-center font-black text-xs transition-colors">{String.fromCharCode(65 + idx)}</span>
-                          <span className="text-stone-700 font-bold pt-0.5 leading-snug group-hover:text-stone-900 transition-colors">{opt.t}</span>
+                        <button 
+                          key={idx} 
+                          onClick={() => handleOption(opt.scores, idx)}
+                          className={`w-full text-left p-4 bg-white border-2 rounded-2xl shadow-sm transition-all flex items-start space-x-3 
+                            ${selectedIndex === idx 
+                              ? 'border-emerald-500 bg-emerald-50' 
+                              : 'border-transparent hover:border-emerald-500'
+                            }`}
+                        >
+                          <span className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-black text-xs transition-colors
+                            ${selectedIndex === idx 
+                              ? 'bg-emerald-500 text-white' 
+                              : 'bg-stone-100 text-stone-400 group-hover:bg-emerald-100 group-hover:text-emerald-600'
+                            }`}
+                          >
+                            {String.fromCharCode(65 + idx)}
+                          </span>
+                          <span className={`text-stone-700 font-bold pt-0.5 leading-snug transition-colors
+                            ${selectedIndex === idx ? 'text-emerald-700' : ''}`}
+                          >
+                            {opt.t}
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -227,15 +252,20 @@
                       <h1 className="text-5xl font-black italic tracking-tighter mb-4 drop-shadow-md">{result.type.name}</h1>
                       
                       <div className="w-full h-48 bg-black/10 rounded-3xl mb-4 flex items-center justify-center border border-white/20 shadow-inner overflow-hidden relative">
+                         {/* 修复2：使用 imgur 稳定图床 + 强制加载 */}
                          <img 
                             src={result.type.img} 
                             alt={result.type.name}
                             className="w-full h-full object-contain p-2"
-                            onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
+                            crossOrigin="anonymous"
+                            onError={(e) => { 
+                              e.target.style.display = 'none';
+                              e.target.nextElementSibling.style.display = 'flex';
+                            }}
                          />
                          <div className="hidden absolute inset-0 flex-col items-center justify-center text-white/40">
                             <ImageIcon className="w-12 h-12 mb-2" />
-                            <span className="text-[10px] uppercase font-bold tracking-widest">Image Coming Soon</span>
+                            <span className="text-[10px] uppercase font-bold tracking-widest">IMAGE</span>
                          </div>
                       </div>
 
