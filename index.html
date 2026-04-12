@@ -63,12 +63,6 @@
                     <div id="progress-bar" class="bg-green-500 h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 6.25%"></div>
                 </div>
             </div>
-            <!-- 上一题返回按钮 风格完全匹配 -->
-<div class="flex justify-between items-center mb-4">
-  <button onclick="prevQuestion()" class="px-4 py-2 border border-gray-200 rounded-xl text-sm text-gray-500 bg-white shadow-sm option-card">
-    ← 返回上一题
-  </button>
-</div>
 
             <!-- 题目区 -->
             <div class="mb-6">
@@ -81,6 +75,10 @@
             <div id="options-container" class="flex flex-col gap-3 pb-8">
                 <!-- 选项动态加载 -->
             </div>
+            <!-- 返回上一题按钮 ← 只放这一次 -->
+<button onclick="prevQuestion()" class="w-full mt-4 py-3 rounded-xl border border-gray-200 text-gray-500">
+  ← 返回上一题
+</button>
         </div>
 
         <!-- 页面 3：结果页 -->
@@ -663,13 +661,25 @@
         window.onload = () => {
             resetState();
         };
-        // 返回上一题（第一题无法返回，保护边界）
-function prevQuestion(){
-  if(currentQuestion <= 0) return;
+// 返回上一题（修复版：可正常返回、可重新选择答案）
+function prevQuestion() {
+  // 保护边界：第一题无法返回
+  if (currentQuestion <= 0) {
+    return;
+  }
+
+  // 1. 回到上一题
   currentQuestion--;
+
+  // 2. 关键修复：清除上一题的选中状态（否则答案无法修改）
+  const options = document.querySelectorAll('.option');
+  options.forEach(option => {
+    option.classList.remove('selected'); // 移除选中样式
+  });
+
+  // 3. 重新渲染题目，恢复可点击状态
   renderQuestion();
 }
-
     </script>
 </body>
 </html>
