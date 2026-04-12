@@ -663,6 +663,12 @@
         window.onload = () => {
             resetState();
         };
+        // 返回上一题（第一题无法返回，保护边界）
+function prevQuestion(){
+  if(currentQuestion <= 0) return;
+  currentQuestion--;
+  renderQuestion();
+}
 
     </script>
 </body>
